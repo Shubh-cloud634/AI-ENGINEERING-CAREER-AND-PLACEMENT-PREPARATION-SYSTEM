@@ -13,6 +13,30 @@ from fastapi import HTTPException
 from .config import settings
 
 _gate = asyncio.Semaphore(1)
+_resolved_groq_model: str | None = None
+
+
+async def _pick_available_groq_model(client: httpx.AsyncClient, headers: dict) -> str | None:
+    """Query Groq /models with the user's key and pick a working chat model."""
+    r = await client.get('https://api.groq.com/openai/v1/models', headers=headers)
+    if r.status_code >= 400:
+        return None
+    ids = [
+        m['id'] for m in r.json().get('data', [])
+        if isinstance(m, dict) and m.get('id')
+        and not any(skip in m['id'].lower() for skip in ('whisper', 'guard', 'orpheus', 'tts', 'safeguard'))
+    ]
+    preferred = (
+        'llama-3.3-70b-versatile',
+        'llama-3.1-8b-instant',
+        'openai/gpt-oss-20b',
+        'openai/gpt-oss-120b',
+        'qwen/qwen3-32b',
+    )
+    for p in preferred:
+        if p in ids:
+            return p
+    return ids[0] if ids else None
 
 
 async def _generate_ollama(messages: list, schema=None) -> str:
@@ -80,13 +104,15 @@ async def _generate_groq(messages: list, schema=None) -> str:
     else:
         response_format = None
 
+    global _resolved_groq_model
+    model_name = _resolved_groq_model or settings.groq_model.strip()
     headers = {
         'Authorization': f'Bearer {settings.groq_api_key.strip()}',
         'Content-Type': 'application/json',
         'User-Agent': 'PlacementStudio/1.0',
     }
     payload: dict = {
-        'model': settings.groq_model.strip(),
+        'model': model_name,
         'messages': messages,
         'temperature': 0.3,
         'max_tokens': settings.ollama_predict,
@@ -101,6 +127,16 @@ async def _generate_groq(messages: list, schema=None) -> str:
                 headers=headers,
                 json=payload,
             )
+            if response.status_code == 404:
+                fallback = await _pick_available_groq_model(client, headers)
+                if fallback and fallback != model_name:
+                    _resolved_groq_model = fallback
+                    payload['model'] = fallback
+                    response = await client.post(
+                        'https://api.groq.com/openai/v1/chat/completions',
+                        headers=headers,
+                        json=payload,
+                    )
         if response.status_code >= 400:
             raise HTTPException(
                 503,

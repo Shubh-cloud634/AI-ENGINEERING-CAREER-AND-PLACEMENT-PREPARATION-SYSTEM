@@ -1,0 +1,12 @@
+{
+  "repo": "nvidia/OpenCodeInstruct",
+  "limit": 1000,
+  "split": "train",
+  "domain": "coding",
+  "purpose": "review-candidate",
+  "revision": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d",
+  "card_license": "cc-by-4.0",
+  "reviewed": false,
+  "status": "incomplete",
+  "reason": "Repeated remote timeouts; cancelled. Previous 100-row sample retained under ml/data/qwen-review."
+}

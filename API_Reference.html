@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Placement Studio — REST API Reference</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f1117;color:#e2e8f0;line-height:1.6}
+a{color:#60a5fa;text-decoration:none}
+/* Layout */
+.layout{display:flex;min-height:100vh}
+nav{width:260px;background:#0d1117;border-right:1px solid #1e2733;padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+main{flex:1;max-width:900px;padding:40px 48px}
+/* Nav */
+.nav-brand{padding:0 20px 20px;font-size:18px;font-weight:700;color:#fff;border-bottom:1px solid #1e2733;margin-bottom:16px}
+.nav-brand span{color:#60a5fa}
+.nav-section{padding:4px 20px;font-size:10px;font-weight:700;color:#4b5563;text-transform:uppercase;letter-spacing:.08em;margin-top:16px}
+.nav-link{display:block;padding:6px 20px;font-size:13px;color:#9ca3af;cursor:pointer}
+.nav-link:hover,.nav-link.active{color:#e2e8f0;background:#1e2733;border-left:2px solid #60a5fa}
+/* Page title */
+h1{font-size:32px;font-weight:800;color:#fff;margin-bottom:8px}
+.subtitle{color:#9ca3af;font-size:15px;margin-bottom:32px;border-bottom:1px solid #1e2733;padding-bottom:24px}
+/* Section */
+.section{margin-bottom:48px}
+h2{font-size:20px;font-weight:700;color:#fff;margin-bottom:20px;padding-top:8px}
+/* Endpoint card */
+.endpoint{background:#161b22;border:1px solid #1e2733;border-radius:12px;margin-bottom:16px;overflow:hidden}
+.ep-header{display:flex;align-items:flex-start;gap:12px;padding:16px 20px;cursor:pointer;user-select:none}
+.ep-header:hover{background:#1c2230}
+.method{font-size:11px;font-weight:800;padding:3px 10px;border-radius:6px;min-width:60px;text-align:center;flex-shrink:0;margin-top:2px}
+.GET{background:#064e3b;color:#34d399}
+.POST{background:#1e3a5f;color:#60a5fa}
+.PUT{background:#451a03;color:#fb923c}
+.DELETE{background:#450a0a;color:#f87171}
+.ep-path{font-family:'Courier New',monospace;font-size:14px;color:#e2e8f0;font-weight:600}
+.ep-desc{font-size:13px;color:#6b7280;margin-top:3px}
+.ep-body{display:none;padding:0 20px 20px;border-top:1px solid #1e2733}
+.ep-body.open{display:block}
+/* Sections inside endpoint */
+.ep-section{margin-top:16px}
+.ep-section-title{font-size:11px;font-weight:700;color:#4b5563;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+/* Code blocks */
+pre{background:#0d1117;border:1px solid #1e2733;border-radius:8px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.5}
+code{font-family:'Courier New',monospace;color:#a5f3fc}
+/* Params table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 12px;background:#0d1117;color:#6b7280;font-weight:600;border-bottom:1px solid #1e2733}
+td{padding:8px 12px;border-bottom:1px solid #1a2234;vertical-align:top}
+td:first-child{color:#a5f3fc;font-family:'Courier New',monospace;white-space:nowrap}
+td:nth-child(2){color:#fbbf24;font-size:12px;white-space:nowrap}
+.required{color:#f87171;font-size:10px;font-weight:700;padding:2px 6px;background:#450a0a;border-radius:4px;margin-left:6px}
+.optional{color:#6b7280;font-size:10px;padding:2px 6px}
+/* Auth badge */
+.auth-badge{font-size:11px;padding:2px 8px;border-radius:4px;background:#1e3a5f;color:#60a5fa;white-space:nowrap;flex-shrink:0;margin-top:3px}
+.auth-badge.csrf{background:#2d1b4e;color:#a78bfa}
+/* Error table */
+.err-code{color:#f87171;font-weight:700}
+/* Info box */
+.info{background:#0c1a2e;border:1px solid #1e3a5f;border-left:3px solid #60a5fa;border-radius:8px;padding:14px 16px;margin-bottom:24px;font-size:13px;color:#93c5fd}
+.info strong{color:#60a5fa;display:block;margin-bottom:4px}
+.warning{background:#1a1200;border-left-color:#f59e0b;color:#fcd34d}
+.warning strong{color:#f59e0b}
+/* Top bar */
+.topbar{background:#0d1117;border-bottom:1px solid #1e2733;padding:12px 48px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10}
+.base-url{font-family:'Courier New',monospace;background:#1a2234;padding:4px 12px;border-radius:6px;font-size:13px;color:#60a5fa}
+.version{font-size:12px;color:#4b5563;padding:3px 8px;border:1px solid #1e2733;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="nav-brand">placement<span>studio</span></div>
+  <div class="nav-section">General</div>
+  <a class="nav-link active" href="#overview">Overview</a>
+  <a class="nav-link" href="#auth-section">Auth &amp; Security</a>
+  <div class="nav-section">Endpoints</div>
+  <a class="nav-link" href="#s-auth">🔐 Authentication</a>
+  <a class="nav-link" href="#s-profile">👤 Profile &amp; Dashboard</a>
+  <a class="nav-link" href="#s-resumes">📄 Resumes</a>
+  <a class="nav-link" href="#s-quizzes">📚 Quizzes</a>
+  <a class="nav-link" href="#s-interviews">🎙 Interviews</a>
+  <a class="nav-link" href="#s-coding">💻 Coding</a>
+  <a class="nav-link" href="#s-coach">🤖 Coaching</a>
+  <a class="nav-link" href="#s-knowledge">📖 Knowledge</a>
+  <a class="nav-link" href="#s-health">🏥 Health</a>
+  <div class="nav-section">Reference</div>
+  <a class="nav-link" href="#s-db">Database Schema</a>
+  <a class="nav-link" href="#s-skills">Skill Taxonomy</a>
+  <a class="nav-link" href="#s-errors">Error Codes</a>
+</nav>
+<div style="flex:1;overflow-y:auto">
+<div class="topbar">
+  <strong style="color:#fff;font-size:14px">Placement Studio API</strong>
+  <span class="version">v1.0.0</span>
+  <span class="base-url">http://127.0.0.1:8000</span>
+  <span style="font-size:12px;color:#4b5563;margin-left:auto">FastAPI · Python 3.12 · SQLite</span>
+</div>
+<main>
+
+<h1 id="overview">REST API Reference</h1>
+<p class="subtitle">AI Engineering Career and Placement Preparation System · Local-first · No cloud dependency</p>
+
+<div class="info" id="auth-section">
+  <strong>🔐 Authentication</strong>
+  All endpoints except <code>POST /api/auth/register</code>, <code>POST /api/auth/login</code>, and <code>GET /api/health</code> require a valid session.
+  <br/><br/>
+  <strong>How it works:</strong><br/>
+  1. Register or Login → response includes a <code>csrf</code> token<br/>
+  2. The server sets an <strong>HttpOnly session cookie</strong> (<code>placement_session</code>)<br/>
+  3. For all <strong>POST / PUT / DELETE</strong> requests → add header: <code>X-CSRF-Token: &lt;csrf&gt;</code><br/>
+  4. Session expires after <strong>24 hours</strong>; call <code>GET /api/auth/me</code> to refresh CSRF
+</div>
+
+<div class="info warning">
+  <strong>⚠ Local Deployment Only</strong>
+  This API runs locally at <code>http://127.0.0.1:8000</code>. It is not cloud-deployed. Start with <code>.\scripts\start.ps1</code>. Ollama must be running separately for interview and coaching endpoints.
+</div>
+
+<!-- ===================== AUTH ===================== -->
+<div class="section" id="s-auth">
+<h2>🔐 Authentication</h2>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div>
+      <div class="ep-path">/api/auth/register</div>
+      <div class="ep-desc">Create a new student account</div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body (JSON)</div>
+    <table><tr><th>Field</th><th>Type</th><th>Description</th></tr>
+    <tr><td>name <span class="required">required</span></td><td>string</td><td>2–80 chars, whitespace trimmed</td></tr>
+    <tr><td>email <span class="required">required</span></td><td>string</td><td>Valid email, normalized to lowercase</td></tr>
+    <tr><td>password <span class="required">required</span></td><td>string</td><td>Min 10 chars, max 128 chars</td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Response 201</div>
+    <pre><code>{
+  "user": { "id": 1, "name": "Shubh Sahu", "email": "shubh@example.com",
+            "role": "student", "profile": {} },
+  "csrf": "xxxxxxxxxxxxxxxxxxx"
+}</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Errors</div>
+    <table><tr><td class="err-code">409</td><td>Email already registered</td></tr>
+    <tr><td class="err-code">422</td><td>Validation failed (name too short, invalid email, password too short)</td></tr>
+    <tr><td class="err-code">429</td><td>Rate limit exceeded</td></tr></table></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div>
+      <div class="ep-path">/api/auth/login</div>
+      <div class="ep-desc">Authenticate and start a session</div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table><tr><td>email <span class="required">required</span></td><td>string</td><td>Registered email</td></tr>
+    <tr><td>password <span class="required">required</span></td><td>string</td><td>Account password</td></tr></table></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{ "user": {...}, "csrf": "xxxxxxxxxxx" }
+// + Set-Cookie: placement_session=TOKEN; HttpOnly; SameSite=Strict; Max-Age=86400</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Errors</div>
+    <table>
+    <tr><td class="err-code">401</td><td>Wrong email or password</td></tr>
+    <tr><td class="err-code">403</td><td>Cross-origin request blocked</td></tr>
+    <tr><td class="err-code">429</td><td>Too many login attempts</td></tr></table></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div>
+      <div class="ep-path">/api/auth/me</div>
+      <div class="ep-desc">Get current user and refresh CSRF token</div>
+    </div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{ "user": {"id":1,"name":"Shubh","email":"shubh@example.com","role":"student","profile":{...}}, "csrf": "..." }</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div>
+      <div class="ep-path">/api/auth/logout</div>
+      <div class="ep-desc">Invalidate session and clear cookie</div>
+    </div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{ "ok": true }</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div>
+      <div class="ep-path">/api/auth/password</div>
+      <div class="ep-desc">Change password — revokes all sessions</div>
+    </div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table><tr><td>current <span class="required">required</span></td><td>string</td><td>Current password</td></tr>
+    <tr><td>new <span class="required">required</span></td><td>string</td><td>New password (min 10 chars)</td></tr></table></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{ "ok": true } // All sessions revoked; must login again</code></pre></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== PROFILE ===================== -->
+<div class="section" id="s-profile">
+<h2>👤 Profile &amp; Dashboard</h2>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method PUT">PUT</span>
+    <div>
+      <div class="ep-path">/api/profile</div>
+      <div class="ep-desc">Update student profile (target role, college, CGPA, skills)</div>
+    </div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table>
+    <tr><td>target_role <span class="optional">optional</span></td><td>string</td><td>"Backend developer" | "Frontend developer" | "ML engineer" | "Android developer"</td></tr>
+    <tr><td>college <span class="optional">optional</span></td><td>string</td><td>max 150 chars</td></tr>
+    <tr><td>cgpa <span class="optional">optional</span></td><td>float|null</td><td>0.0–10.0</td></tr>
+    <tr><td>skills <span class="optional">optional</span></td><td>string[]</td><td>max 30 items; from the 20 canonical skill names</td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Example</div>
+    <pre><code>{
+  "target_role": "Backend developer",
+  "college": "NIT Raipur",
+  "cgpa": 8.5,
+  "skills": ["Python", "SQL", "FastAPI", "Docker", "Git"]
+}</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div>
+      <div class="ep-path">/api/dashboard</div>
+      <div class="ep-desc">Aggregated preparation overview: counts, quiz average, role coverage, learning plan</div>
+    </div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{
+  "counts": { "interviews": 5, "quizzes": 3, "resumes": 2 },
+  "quiz_average": 75,
+  "self_ratings": { "Python": 4, "SQL": 3 },
+  "measured": { "SQL": 100, "DSA": 50 },
+  "recommendations": [
+    { "role": "Backend developer", "coverage": 80, "missing": ["Docker"] },
+    { "role": "ML engineer", "coverage": 60, "missing": ["Machine learning", "Deep learning"] }
+  ],
+  "activity": [ { "id": 10, "kind": "interview", "created": "2026-11-25T10:00:00Z", "title": "Backend developer" } ],
+  "next_steps": [ { "skill": "Docker", "action": "Learn Docker, build one small project, then take a topic assessment." } ]
+}</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/history</div><div class="ep-desc">All records (latest 100)</div></div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response</div>
+    <pre><code>[ { "id": 10, "kind": "interview", "created": "...", "role": "...", ... }, ... ]</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method DELETE">DELETE</span>
+    <div><div class="ep-path">/api/history/{id}</div><div class="ep-desc">Delete a record by ID (must own it)</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Path Parameters</div>
+    <table><tr><td>id <span class="required">required</span></td><td>integer</td><td>Record ID to delete</td></tr></table></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{ "ok": true }</code></pre></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== RESUMES ===================== -->
+<div class="section" id="s-resumes">
+<h2>📄 Resumes</h2>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/resumes/parse</div><div class="ep-desc">Upload a file → extract plain text</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request (multipart/form-data)</div>
+    <table><tr><td>file <span class="required">required</span></td><td>File</td><td>.pdf / .docx / .txt · max 2 MB · PDF max 20 pages</td></tr></table></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{ "text": "Shubh Sahu\nB.Tech CSE, NIT Raipur\nSkills: Python, SQL, React..." }</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Errors</div>
+    <table>
+    <tr><td class="err-code">413</td><td>File exceeds 2 MB</td></tr>
+    <tr><td class="err-code">415</td><td>Unsupported format (not pdf/docx/txt)</td></tr>
+    <tr><td class="err-code">422</td><td>Corrupt file, too little text (&lt;40 chars) or text &gt;30,000 chars</td></tr></table></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/resumes/analyze</div><div class="ep-desc">Compare resume vs job description — keyword gap analysis</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table>
+    <tr><td>resume <span class="required">required</span></td><td>string</td><td>Resume text, 40–30000 chars</td></tr>
+    <tr><td>job <span class="required">required</span></td><td>string</td><td>Job description, 20–15000 chars</td></tr>
+    <tr><td>title <span class="optional">optional</span></td><td>string</td><td>Label for this analysis (max 100 chars)</td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Algorithm</div>
+    <pre><code>score = |skills(resume) ∩ skills(job)| / |skills(job)| × 100
+Skill detection: regex word-boundary match against 20 canonical skill aliases</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{
+  "id": 7, "kind": "resume", "method": "keyword-coverage-v1",
+  "score": 83,
+  "matched": ["Python", "SQL", "FastAPI"],
+  "missing": ["Docker"],
+  "skills": ["Python", "SQL", "FastAPI", "React", "Git"],
+  "evidence": { "Python": "Built a backend system using Python and FastAPI..." },
+  "sections": { "education": true, "projects": true, "experience": false, "contact": true },
+  "suggestions": ["Add a clear experience section.", "Quantify a project outcome."],
+  "roadmap": [{ "skill": "Docker", "action": "Learn Docker, build one small project..." }],
+  "note": "Skill keyword coverage, not an ATS score or hiring prediction."
+}</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/resumes</div><div class="ep-desc">List past resume analyses</div></div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response</div>
+    <pre><code>[ { "id": 7, "kind": "resume", "title": "SDE Internship", "score": 83, ... } ]</code></pre></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== QUIZZES ===================== -->
+<div class="section" id="s-quizzes">
+<h2>📚 Quizzes</h2>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/quizzes/topics</div><div class="ep-desc">List available quiz topics</div></div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response</div>
+    <pre><code>["DSA", "OOP", "Python", "SQL"]</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/quizzes/start</div><div class="ep-desc">Start a new quiz — returns shuffled questions without answers</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table><tr><td>topic <span class="required">required</span></td><td>string</td><td>"DSA" | "SQL" | "Python" | "OOP"</td></tr></table></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200 — answers NOT included</div>
+    <pre><code>{
+  "id": 42, "kind": "quiz-pending", "topic": "SQL",
+  "questions": [
+    { "id": "4", "question": "What does INNER JOIN return?",
+      "options": ["All left rows","All right rows","Matching rows from both tables","All rows"] }
+  ]
+}</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/quizzes/{quiz_id}/submit</div><div class="ep-desc">Submit answers — single attempt only</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <pre><code>{ "answers": { "question_id": option_index_0_to_3, ... } }
+// Must include ALL question IDs. Each option: 0 | 1 | 2 | 3</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{
+  "id": 42, "kind": "quiz", "topic": "SQL", "score": 75,
+  "results": [
+    { "id": "4", "question": "...", "options": [...], "selected": 2, "correct": 2,
+      "explanation": "An inner join keeps pairs satisfying the join predicate." }
+  ]
+}</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Errors</div>
+    <table>
+    <tr><td class="err-code">404</td><td>Quiz already submitted (kind changed from quiz-pending to quiz)</td></tr>
+    <tr><td class="err-code">422</td><td>Missing answers or option index out of range</td></tr></table></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== INTERVIEWS ===================== -->
+<div class="section" id="s-interviews">
+<h2>🎙 AI Mock Interviews</h2>
+
+<div class="info">
+  <strong>Requires Ollama</strong>
+  Interviews use the local <strong>Qwen2.5:1.5b</strong> model. Ensure Ollama is running: <code>ollama serve</code> and the model is installed: <code>ollama pull qwen2.5:1.5b</code>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/interviews/status</div><div class="ep-desc">Check if Ollama is online and model is available</div></div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response</div>
+    <pre><code>{ "online": true, "ready": true, "model": "qwen2.5:1.5b", "installed": ["qwen2.5:1.5b"] }</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/interviews/start</div><div class="ep-desc">Start an AI mock interview session</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table>
+    <tr><td>role <span class="required">required</span></td><td>string</td><td>Target job role, 2–100 chars</td></tr>
+    <tr><td>kind <span class="optional">optional</span></td><td>string</td><td>"Technical" | "HR" | "Behavioral" | "Project" (default: Technical)</td></tr>
+    <tr><td>rounds <span class="optional">optional</span></td><td>integer</td><td>1–8 questions (default: 3)</td></tr>
+    <tr><td>language <span class="optional">optional</span></td><td>string</td><td>"English" | "Hindi" (default: English)</td></tr>
+    <tr><td>resume_id <span class="optional">optional</span></td><td>integer|null</td><td>ID of a past resume analysis to use as context</td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200 — first question from Qwen</div>
+    <pre><code>{
+  "id": 10, "kind": "interview", "role": "Backend developer",
+  "interview_type": "Technical", "rounds": 3, "status": "active",
+  "messages": [{"role":"assistant","content":"Explain how database indexing improves query performance."}],
+  "evaluations": []
+}</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Rate limit</div><p style="color:#9ca3af;font-size:13px">20 sessions per 5-minute window per IP</p></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/interviews/{session_id}/answer</div><div class="ep-desc">Submit an answer — receive Qwen feedback and next question</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table>
+    <tr><td>answer <span class="required">required</span></td><td>string</td><td>Your answer, 5–6000 chars</td></tr>
+    <tr><td>turn <span class="required">required</span></td><td>integer</td><td>Current turn index (0 for first answer, must equal evaluations.length)</td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{
+  "id": 10, "status": "active",
+  "evaluations": [{
+    "correctness": 4, "clarity": 5, "depth": 3,
+    "feedback": "Good answer! Add a concrete example with B-Tree structure to deepen depth.",
+    "next_question": "How would you decide which columns to index on a large table?"
+  }],
+  "messages": [ ... ]
+}</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Errors</div>
+    <table>
+    <tr><td class="err-code">409</td><td>Wrong turn number — session was updated. Reload and retry.</td></tr>
+    <tr><td class="err-code">502</td><td>Ollama returned invalid JSON. Session NOT advanced — retry safely.</td></tr></table></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/interviews</div><div class="ep-desc">List all past interview sessions</div></div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response</div>
+    <pre><code>[ { "id": 10, "role": "Backend developer", "status": "completed", "evaluations": [...] } ]</code></pre></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== CODING ===================== -->
+<div class="section" id="s-coding">
+<h2>💻 Coding Practice</h2>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/coding</div><div class="ep-desc">List all 322 problems — test cases not included</div></div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response (array of 322 items)</div>
+    <pre><code>{
+  "id": "two-sum", "title": "Two sum", "difficulty": "Easy",
+  "description": "Return indices of two distinct elements whose sum equals target.",
+  "signature": "def solve(nums, target):\n    pass",
+  "examples": [{"input": "[2, 7, 11, 15], 9", "output": "[0, 1]"}],
+  "topic": "Hashing", "family": "two-sum", "time_limit_seconds": 900
+}</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/coding/start</div><div class="ep-desc">Start a timed coding challenge (15 min)</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table><tr><td>topic <span class="required">required</span></td><td>string</td><td>e.g. "Arrays", "Hashing", "Stacks", "Trees", "DP"...</td></tr></table></div>
+    <div class="ep-section"><div class="ep-section-title">Response</div>
+    <pre><code>{
+  "id": 55, "kind": "coding_attempt", "problem_id": "rotate-3",
+  "deadline": 1748603412.5, "started_at": 1748602512.5, "status": "active",
+  "problem": { "id": "rotate-3", "title": "...", ... },
+  "server_now": 1748602512.5
+}</code></pre></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/coding/attempt/active</div><div class="ep-desc">Get active (unexpired) attempt or null</div></div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body"><div class="ep-section"><div class="ep-section-title">Response</div>
+  <pre><code>{ "id": 55, "problem": {...}, "deadline": ..., "server_now": ... } | null</code></pre></div></div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/coding/submit</div><div class="ep-desc">Submit Python code for Docker sandboxed evaluation</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table>
+    <tr><td>problem_id <span class="required">required</span></td><td>string</td><td>Must match attempt's problem_id</td></tr>
+    <tr><td>attempt_id <span class="required">required</span></td><td>integer</td><td>ID from /api/coding/start response</td></tr>
+    <tr><td>code <span class="required">required</span></td><td>string</td><td>Python code, 10–12000 chars. Must define <code>def solve(...)</code></td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Docker Sandbox Limits</div>
+    <pre><code>--network none  --memory 96m  --cpus 0.5
+--pids-limit 32  --read-only  --cap-drop ALL
+--no-new-privileges  --user 65534  Timeout: 8s per test case</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{ "id": 56, "kind": "coding", "passed": 4, "total": 4, "score": 100 }</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Errors</div>
+    <table>
+    <tr><td class="err-code">409</td><td>Attempt expired or tests already running</td></tr>
+    <tr><td class="err-code">422</td><td>Unknown problem or attempt/problem mismatch</td></tr>
+    <tr><td class="err-code">503</td><td>Docker not installed or image not built</td></tr></table></div>
+  </div>
+</div>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/coding/attempt/{id}/end</div><div class="ep-desc">Manually end an active attempt</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body"><div class="ep-section"><div class="ep-section-title">Response</div>
+  <pre><code>{ "status": "ended" }</code></pre></div></div>
+</div>
+</div>
+
+<!-- ===================== COACH ===================== -->
+<div class="section" id="s-coach">
+<h2>🤖 Qwen Coaching</h2>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method POST">POST</span>
+    <div><div class="ep-path">/api/coach</div><div class="ep-desc">Ask the local Qwen model for placement coaching</div></div>
+    <span class="auth-badge csrf">Session + CSRF</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Request Body</div>
+    <table>
+    <tr><td>task <span class="required">required</span></td><td>string</td><td>"resume" | "coding" | "quiz" | "study" | "interview"</td></tr>
+    <tr><td>prompt <span class="required">required</span></td><td>string</td><td>Your question or context, 10–6000 chars</td></tr>
+    <tr><td>language <span class="optional">optional</span></td><td>string</td><td>"English" | "Hindi" | "Hinglish" (default: English)</td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Task Descriptions</div>
+    <table>
+    <tr><td>resume</td><td>Review resume + JD, cite evidence, suggest edits</td></tr>
+    <tr><td>coding</td><td>Explain problem, edge cases, complexity</td></tr>
+    <tr><td>quiz</td><td>Explain topic or answer; create practice questions</td></tr>
+    <tr><td>study</td><td>Build study plan from skills, role, available time</td></tr>
+    <tr><td>interview</td><td>Help practise technical/behavioral answers</td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Response</div>
+    <pre><code>{ "answer": "...", "model": "qwen2.5:1.5b", "task": "quiz" }</code></pre></div>
+    <div class="ep-section"><div class="ep-section-title">Rate limit</div><p style="color:#9ca3af;font-size:13px">30 requests per window per IP. Max response ~200 words.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== KNOWLEDGE ===================== -->
+<div class="section" id="s-knowledge">
+<h2>📖 Knowledge Library</h2>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/knowledge?q={query}</div><div class="ep-desc">Search Markdown knowledge articles</div></div>
+    <span class="auth-badge">Session</span>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Query Parameters</div>
+    <table><tr><td>q <span class="optional">optional</span></td><td>string</td><td>Search terms, max 120 chars. Leave empty for all articles.</td></tr></table></div>
+    <div class="ep-section"><div class="ep-section-title">Available Articles</div>
+    <table>
+    <tr><td>dsa</td><td>Data Structures and Algorithms</td></tr>
+    <tr><td>sql</td><td>SQL Reference</td></tr>
+    <tr><td>python</td><td>Python Language Guide</td></tr>
+    <tr><td>behavioral</td><td>Behavioral Interview Guidance</td></tr>
+    </table></div>
+    <div class="ep-section"><div class="ep-section-title">Response</div>
+    <pre><code>[ { "id": "dsa", "title": "Data Structures and Algorithms", "content": "# ...", "score": 15 } ]</code></pre></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== HEALTH ===================== -->
+<div class="section" id="s-health">
+<h2>🏥 Health</h2>
+
+<div class="endpoint">
+  <div class="ep-header" onclick="toggle(this)">
+    <span class="method GET">GET</span>
+    <div><div class="ep-path">/api/health</div><div class="ep-desc">Public health check — no auth required</div></div>
+  </div>
+  <div class="ep-body">
+    <div class="ep-section"><div class="ep-section-title">Response 200</div>
+    <pre><code>{ "status": "ok", "version": "1.0.0" }</code></pre></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== DB SCHEMA ===================== -->
+<div class="section" id="s-db">
+<h2>Database Schema (SQLite)</h2>
+<pre><code>Table: users
+  id            INTEGER  PRIMARY KEY
+  email         TEXT     UNIQUE (normalized lowercase)
+  name          TEXT
+  password_hash TEXT     (Argon2id: $argon2id$...)
+  role          TEXT     DEFAULT 'student'  -- 'student' | 'admin'
+  profile       TEXT     JSON blob: { target_role, college, cgpa, skills[] }
+
+Table: sessions
+  token_hash    TEXT     PRIMARY KEY (SHA-256 of raw 48-byte token)
+  user_id       INTEGER  FK → users.id
+  csrf          TEXT     (random 32-byte URL-safe token)
+  expires       INTEGER  (Unix timestamp: now + 86400)
+
+Table: records
+  id            INTEGER  PRIMARY KEY
+  user_id       INTEGER  FK → users.id  INDEX
+  kind          TEXT     INDEX  -- see below
+  data          TEXT     JSON blob (schema varies by kind)
+  created       TEXT     ISO 8601 UTC timestamp
+
+Record kinds:
+  'resume'          → { score, matched, missing, skills, evidence, roadmap, ... }
+  'quiz-pending'    → { topic, questions[] } (no correct answers)
+  'quiz'            → { topic, score, results[] }
+  'interview'       → { role, rounds, messages[], evaluations[], status }
+  'self-assessment' → { ratings: {skill: 0-5} }
+  'coding_attempt'  → { problem_id, deadline, status, run_token }
+  'coding'          → { passed, total, score, problem_id }</code></pre>
+</div>
+
+<!-- ===================== SKILLS ===================== -->
+<div class="section" id="s-skills">
+<h2>Skill Taxonomy (20 Skills)</h2>
+<pre><code>Skill Name          Aliases detected in text
+─────────────────── ────────────────────────────────────────────
+Python              python
+JavaScript          javascript, js
+TypeScript          typescript
+Java                java
+SQL                 sql, postgresql, mysql, sqlite
+React               react, reactjs
+Git                 git, github
+Docker              docker, containers
+Machine learning    machine learning, scikit-learn
+Deep learning       deep learning, pytorch, tensorflow
+NLP                 nlp, natural language processing, transformers
+DSA                 dsa, data structures, algorithms
+OOP                 oop, object oriented, object-oriented
+Operating systems   operating systems, linux
+Networking          networking, tcp, http
+Communication       communication, presentations, public speaking
+FastAPI             fastapi
+Kotlin              kotlin
+Firebase            firebase
+Testing             testing, pytest, jest, unit tests
+
+Roles and their required skills:
+  Frontend developer  → JavaScript, TypeScript, React, Git, Testing
+  Backend developer   → Python, SQL, FastAPI, Docker, Testing
+  ML engineer         → Python, Machine learning, Deep learning, SQL, Git
+  Android developer   → Kotlin, Firebase, OOP, Git, Testing</code></pre>
+</div>
+
+<!-- ===================== ERRORS ===================== -->
+<div class="section" id="s-errors">
+<h2>Error Codes Reference</h2>
+<table>
+<tr><th>Status</th><th>Meaning</th><th>Common cause</th></tr>
+<tr><td class="err-code">400</td><td>Bad Request</td><td>Invalid content-length header; current password wrong</td></tr>
+<tr><td class="err-code">401</td><td>Unauthorized</td><td>No session cookie, session expired, wrong credentials</td></tr>
+<tr><td class="err-code">403</td><td>Forbidden</td><td>Missing/invalid CSRF token; cross-origin request; not an admin</td></tr>
+<tr><td class="err-code">404</td><td>Not Found</td><td>Record not found or not owned by current user</td></tr>
+<tr><td class="err-code">409</td><td>Conflict</td><td>Quiz already submitted; interview turn mismatch; coding tests already running</td></tr>
+<tr><td class="err-code">413</td><td>Payload Too Large</td><td>File or body exceeds size limit</td></tr>
+<tr><td class="err-code">415</td><td>Unsupported Media Type</td><td>File format not PDF/DOCX/TXT</td></tr>
+<tr><td class="err-code">422</td><td>Unprocessable Entity</td><td>Pydantic validation error; list of field errors in detail[]</td></tr>
+<tr><td class="err-code">429</td><td>Too Many Requests</td><td>Rate limit exceeded for this IP + bucket</td></tr>
+<tr><td class="err-code">502</td><td>Bad Gateway</td><td>Ollama returned invalid JSON (session not advanced; retry)</td></tr>
+<tr><td class="err-code">503</td><td>Service Unavailable</td><td>Ollama offline; Docker not available</td></tr>
+</table>
+
+<div class="ep-section" style="margin-top:16px"><div class="ep-section-title">Error Response Format</div>
+<pre><code>{ "detail": "Human-readable error message." }
+// For 422 validation errors:
+{ "detail": [ { "loc": ["body","email"], "msg": "Enter a valid email address", "type": "value_error" } ] }</code></pre></div>
+</div>
+
+<div style="margin-top:48px;padding-top:24px;border-top:1px solid #1e2733;font-size:12px;color:#374151;text-align:center">
+Placement Studio API Reference · v1.0.0 · FastAPI · Python 3.12 · SQLite · 30 November 2026
+</div>
+
+</main>
+</div>
+</div>
+
+<script>
+function toggle(header){
+  const body=header.nextElementSibling;
+  body.classList.toggle('open');
+}
+// nav active state
+document.querySelectorAll('.nav-link').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+// Open first endpoint in each section by default
+document.querySelectorAll('.ep-header').forEach((h,i)=>{if(i<2)h.nextElementSibling.classList.add('open')});
+</script>
+</body>
+</html>

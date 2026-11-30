@@ -1,0 +1,436 @@
+{
+  "info": {
+    "name": "Placement Studio API",
+    "description": "Complete REST API collection for the AI Engineering Career and Placement Preparation System.\n\nBase URL: http://127.0.0.1:8000\n\nAuth: HttpOnly session cookie set at /api/auth/login or /api/auth/register.\nAll mutating endpoints (POST/PUT/DELETE) require the X-CSRF-Token header (value returned at login/register).\n\nWorkflow:\n1. Register or Login → save csrf token from response\n2. Add X-CSRF-Token header to all POST/PUT/DELETE requests\n3. Cookie is set automatically by the browser / Postman cookie jar",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "placement-studio-v1"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000", "type": "string" },
+    { "key": "csrf", "value": "", "type": "string" }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": { "type": "text/javascript", "exec": [""] }
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "if (pm.response.code === 201) {",
+            "  const json = pm.response.json();",
+            "  pm.collectionVariables.set('csrf', json.csrf);",
+            "  pm.test('Registered successfully', () => pm.expect(json.user.role).to.eql('student'));",
+            "}"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api","auth","register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Shubh Sahu\",\n  \"email\": \"shubh@example.com\",\n  \"password\": \"your-secure-password\"\n}"
+            },
+            "description": "Create a new student account.\n\n**Validations:**\n- name: 2–80 characters (stripped whitespace)\n- email: valid format, normalized lowercase\n- password: minimum 10 characters\n\n**Returns:** 201 with user object + csrf token\n**Sets:** HttpOnly session cookie (24h)\n\n**Errors:**\n- 409 — email already registered\n- 422 — validation failed"
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [
+                { "key": "Content-Type", "value": "application/json" },
+                { "key": "Set-Cookie", "value": "placement_session=TOKEN; HttpOnly; SameSite=Strict; Max-Age=86400; Path=/" }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Shubh Sahu\",\n    \"email\": \"shubh@example.com\",\n    \"role\": \"student\",\n    \"profile\": {}\n  },\n  \"csrf\": \"<random-csrf-token>\"\n}"
+            },
+            {
+              "name": "409 Email Already Exists",
+              "status": "Conflict",
+              "code": 409,
+              "body": "{ \"detail\": \"An account with this email already exists.\" }"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "if (pm.response.code === 200) {",
+            "  const json = pm.response.json();",
+            "  pm.collectionVariables.set('csrf', json.csrf);",
+            "  pm.test('Login successful', () => pm.expect(json.user).to.have.property('id'));",
+            "}"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"shubh@example.com\",\n  \"password\": \"your-secure-password\"\n}"
+            },
+            "description": "Authenticate and receive session cookie.\n\n**Rate limit:** 12 attempts per 5 minutes\n\n**Returns:** user object + csrf token\n**Sets:** HttpOnly session cookie\n\n**Errors:**\n- 401 — wrong email/password\n- 403 — cross-origin request blocked\n- 429 — rate limit exceeded"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api","auth","me"] },
+            "description": "Returns the currently authenticated user and a fresh CSRF token.\nUseful to restore session state after a page reload."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrf}}" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/logout", "host": ["{{baseUrl}}"], "path": ["api","auth","logout"] },
+            "description": "Invalidates the current session and clears the session cookie.\n**Returns:** `{ ok: true }`"
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/auth/password", "host": ["{{baseUrl}}"], "path": ["api","auth","password"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current\": \"your-secure-password\",\n  \"new\": \"new-secure-password-123\"\n}"
+            },
+            "description": "Change the account password.\nRevokes all existing sessions (including current) and clears the session cookie.\n\n**Errors:**\n- 400 — current password incorrect"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Profile & Dashboard",
+      "item": [
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/profile", "host": ["{{baseUrl}}"], "path": ["api","profile"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_role\": \"Backend developer\",\n  \"college\": \"NIT Raipur\",\n  \"cgpa\": 8.5,\n  \"skills\": [\"Python\", \"SQL\", \"React\", \"Docker\"]\n}"
+            },
+            "description": "Update the student's profile.\n\n**Fields:**\n- `target_role`: string (max 100 chars) — e.g. 'Backend developer'\n- `college`: string (max 150 chars)\n- `cgpa`: float 0.0–10.0 or null\n- `skills`: string[] (max 30 items) — from the 20 canonical skill names\n\n**Valid target_role values:** Frontend developer, Backend developer, ML engineer, Android developer\n\n**Returns:** `{ ok: true, profile: {...} }`"
+          }
+        },
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/dashboard", "host": ["{{baseUrl}}"], "path": ["api","dashboard"] },
+            "description": "Returns aggregated preparation progress.\n\n**Response includes:**\n- `counts`: {interviews, quizzes, resumes}\n- `quiz_average`: integer % or null\n- `self_ratings`: {skill: 0–5} from latest self-assessment\n- `measured`: {topic: score%} from quiz performance\n- `recommendations`: [{role, coverage%, missing[]}] sorted by coverage\n- `activity`: last 8 records\n- `next_steps`: learning roadmap from latest resume analysis"
+          }
+        },
+        {
+          "name": "Get All History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/history", "host": ["{{baseUrl}}"], "path": ["api","history"] },
+            "description": "Returns the latest 100 records across all kinds for the authenticated user.\n\n**Record kinds:** resume, quiz-pending, quiz, interview, self-assessment, coding_attempt, coding"
+          }
+        },
+        {
+          "name": "Delete History Record",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrf}}" }],
+            "url": { "raw": "{{baseUrl}}/api/history/1", "host": ["{{baseUrl}}"], "path": ["api","history","1"] },
+            "description": "Delete a specific history record by ID.\n\n**Errors:**\n- 404 — record not found or not owned by current user"
+          }
+        },
+        {
+          "name": "Admin Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/admin/summary", "host": ["{{baseUrl}}"], "path": ["api","admin","summary"] },
+            "description": "Returns total user and record counts. **Admin role required.**\n\n**Errors:**\n- 403 — not an admin"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📄 Resumes",
+      "item": [
+        {
+          "name": "Parse Resume File",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrf}}" }],
+            "url": { "raw": "{{baseUrl}}/api/resumes/parse", "host": ["{{baseUrl}}"], "path": ["api","resumes","parse"] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "/path/to/your-resume.pdf" }]
+            },
+            "description": "Upload a PDF, DOCX, or TXT resume file and extract plain text.\n\n**Constraints:**\n- Max file size: 2 MB\n- Max pages (PDF): 20\n- Max extracted text: 30,000 characters\n- Min extracted text: 40 characters\n\n**Supported formats:** `.pdf`, `.docx`, `.txt`\n\n**Returns:** `{ text: \"<extracted resume text>\" }`\n\n**Errors:**\n- 413 — file > 2 MB\n- 415 — unsupported format (not pdf/docx/txt)\n- 422 — corrupt file or too little/much text"
+          }
+        },
+        {
+          "name": "Analyze Resume vs Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/resumes/analyze", "host": ["{{baseUrl}}"], "path": ["api","resumes","analyze"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"SDE Internship at TechCorp\",\n  \"resume\": \"Shubh Sahu\\nB.Tech CSE, NIT Raipur\\n\\nSkills: Python, SQL, React, Git, FastAPI\\n\\nProjects:\\n- Built a placement preparation system using Python and FastAPI backend\\n- Developed a React frontend with TypeScript\\n\\nExperience: Internship at ABC Corp using Python and PostgreSQL\\n\\nContact: shubh@example.com\",\n  \"job\": \"Backend Developer Intern\\nRequirements: Python, SQL, Docker, FastAPI, Testing, Git\\nNice to have: React, TypeScript\"\n}"
+            },
+            "description": "Compare resume text against a job description using keyword coverage analysis.\n\n**Algorithm:** Regex-based extraction of 20 canonical skills from both texts.\n\n**Skill taxonomy (20 skills):**\nPython, JavaScript, TypeScript, Java, SQL, React, Git, Docker,\nMachine learning, Deep learning, NLP, DSA, OOP, Operating systems,\nNetworking, Communication, FastAPI, Kotlin, Firebase, Testing\n\n**Formula:** `score = |resume_skills ∩ jd_skills| / |jd_skills| × 100`\n\n**Returns:**\n```json\n{\n  \"id\": 1,\n  \"kind\": \"resume\",\n  \"score\": 83,\n  \"method\": \"keyword-coverage-v1\",\n  \"matched\": [\"Python\", \"SQL\", \"FastAPI\", \"Git\", \"Testing\"],\n  \"missing\": [\"Docker\"],\n  \"skills\": [\"Python\", \"SQL\", \"FastAPI\", \"Git\", \"React\", \"Testing\"],\n  \"evidence\": {\"Python\": \"Built a placement preparation system using Python...\"},\n  \"sections\": {\"education\": true, \"projects\": true, \"experience\": true, \"contact\": true},\n  \"suggestions\": [\"Quantify a project outcome...\"],\n  \"roadmap\": [{\"skill\": \"Docker\", \"action\": \"Learn Docker, build one small project...\"}],\n  \"note\": \"Skill keyword coverage, not an ATS score or hiring prediction.\"\n}\n```"
+          }
+        },
+        {
+          "name": "List Resume Reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/resumes", "host": ["{{baseUrl}}"], "path": ["api","resumes"] },
+            "description": "List all past resume analyses for the current user (latest 100)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "📚 Quizzes",
+      "item": [
+        {
+          "name": "Get Available Topics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/quizzes/topics", "host": ["{{baseUrl}}"], "path": ["api","quizzes","topics"] },
+            "description": "Returns the list of available quiz topics.\n\n**Returns:** `[\"DSA\", \"OOP\", \"Python\", \"SQL\"]`"
+          }
+        },
+        {
+          "name": "Start Quiz",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/quizzes/start", "host": ["{{baseUrl}}"], "path": ["api","quizzes","start"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"SQL\"\n}"
+            },
+            "description": "Start a new quiz for the given topic. Questions are shuffled randomly.\n\n**Valid topics:** DSA, SQL, Python, OOP\n\n**Note:** Correct answers and explanations are NOT included in this response.\n\n**Returns:**\n```json\n{\n  \"id\": 42,\n  \"kind\": \"quiz-pending\",\n  \"topic\": \"SQL\",\n  \"questions\": [\n    { \"id\": \"4\", \"question\": \"What does INNER JOIN return?\", \"options\": [\"All left rows\", \"All right rows\", \"Matching rows from both tables\", \"All rows\"] },\n    ...\n  ]\n}\n```"
+          }
+        },
+        {
+          "name": "Submit Quiz Answers",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/quizzes/42/submit", "host": ["{{baseUrl}}"], "path": ["api","quizzes","42","submit"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": {\n    \"4\": 2,\n    \"5\": 1,\n    \"6\": 1,\n    \"7\": 1\n  }\n}"
+            },
+            "description": "Submit answers for a quiz. Replace `42` with your actual quiz ID from the start response.\n\n**Body:** `{ answers: { question_id: selected_option_index (0-3) } }`\n\n**Rules:**\n- Must answer ALL questions\n- Each answer must be 0, 1, 2, or 3\n- Each quiz can only be submitted ONCE\n\n**Returns:**\n```json\n{\n  \"id\": 42,\n  \"kind\": \"quiz\",\n  \"topic\": \"SQL\",\n  \"score\": 75,\n  \"results\": [\n    { \"id\": \"4\", \"question\": \"...\", \"options\": [...], \"selected\": 2, \"correct\": 2, \"explanation\": \"An inner join keeps pairs satisfying the join predicate.\" }\n  ]\n}\n```\n\n**Errors:**\n- 404 — quiz already submitted or not found\n- 422 — missing answers or invalid option index"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🎙 Interviews",
+      "item": [
+        {
+          "name": "Check Ollama Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/interviews/status", "host": ["{{baseUrl}}"], "path": ["api","interviews","status"] },
+            "description": "Check if the local Ollama server is running and the configured model is available.\n\n**Returns:**\n```json\n{\n  \"online\": true,\n  \"ready\": true,\n  \"model\": \"qwen2.5:1.5b\",\n  \"installed\": [\"qwen2.5:1.5b\"]\n}\n```"
+          }
+        },
+        {
+          "name": "Start Interview Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/interviews/start", "host": ["{{baseUrl}}"], "path": ["api","interviews","start"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"Backend developer\",\n  \"kind\": \"Technical\",\n  \"rounds\": 3,\n  \"language\": \"English\",\n  \"resume_id\": null\n}"
+            },
+            "description": "Start an AI mock interview session using local Ollama Qwen2.5-1.5B.\n\n**Fields:**\n- `role`: target job role (2–100 chars) — e.g. 'Backend developer', 'ML engineer'\n- `kind`: interview type — `Technical` | `HR` | `Behavioral` | `Project`\n- `rounds`: number of questions (1–8, default 3)\n- `language`: `English` | `Hindi`\n- `resume_id`: (optional) ID of a past resume analysis to use as context\n\n**Rate limit:** 20 sessions per window\n\n**Returns:** Interview session with first question from Qwen:\n```json\n{\n  \"id\": 10,\n  \"kind\": \"interview\",\n  \"role\": \"Backend developer\",\n  \"rounds\": 3,\n  \"status\": \"active\",\n  \"messages\": [\n    { \"role\": \"assistant\", \"content\": \"Can you explain the difference between SQL INNER JOIN and LEFT JOIN?\" }\n  ],\n  \"evaluations\": []\n}\n```"
+          }
+        },
+        {
+          "name": "Submit Answer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/interviews/10/answer", "host": ["{{baseUrl}}"], "path": ["api","interviews","10","answer"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answer\": \"INNER JOIN returns only matching rows from both tables. LEFT JOIN returns all rows from the left table and matching rows from the right table, with NULLs for unmatched right rows.\",\n  \"turn\": 0\n}"
+            },
+            "description": "Submit an answer for the current interview turn. Replace `10` with your session ID.\n\n**Fields:**\n- `answer`: your spoken/typed answer (5–6000 chars)\n- `turn`: current turn index (0 for first answer, 1 for second, etc.) — must match `evaluations.length`\n\n**Rate limit:** 50 answers per window\n\n**Returns:** Updated session with Qwen feedback:\n```json\n{\n  \"id\": 10,\n  \"status\": \"active\",\n  \"evaluations\": [\n    {\n      \"correctness\": 4,\n      \"clarity\": 5,\n      \"depth\": 3,\n      \"feedback\": \"Good distinction! Add an example with real table names to strengthen depth.\",\n      \"next_question\": \"How would you decide which join type to use when designing a query?\"\n    }\n  ],\n  \"messages\": [ ... ]\n}\n```\n\n**Errors:**\n- 409 — wrong turn number (session changed; reload)\n- 502 — Ollama returned invalid JSON (session NOT advanced; retry safely)"
+          }
+        },
+        {
+          "name": "List Interview Sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/interviews", "host": ["{{baseUrl}}"], "path": ["api","interviews"] },
+            "description": "Returns all interview sessions for the current user (latest 100)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "💻 Coding Practice",
+      "item": [
+        {
+          "name": "List All Problems",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/coding", "host": ["{{baseUrl}}"], "path": ["api","coding"] },
+            "description": "Returns all 322 coding problems. Test cases are NOT included.\n\n**Fields per problem:** id, title, difficulty, description, signature, examples, topic, family, time_limit_seconds\n\n**Topics available:** Arrays, Hashing, Stacks, Strings, Trees, Graphs, Dynamic Programming, Sorting, Binary Search, Recursion, Math, Sliding Window, Two Pointers, Linked Lists, Heaps, Backtracking, Greedy, Bit Manipulation\n\n**Total:** 322 problems (32 families × 10 variants + 2 built-in)"
+          }
+        },
+        {
+          "name": "Start Coding Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/coding/start", "host": ["{{baseUrl}}"], "path": ["api","coding","start"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Arrays\"\n}"
+            },
+            "description": "Start a timed coding challenge for the given topic.\n\n**Rules:**\n- Time limit: 15 minutes (900 seconds)\n- If an active attempt already exists for this user, it is returned (not a new one)\n- Problem is selected randomly, avoiding recently seen problems\n\n**Returns:** attempt record + full problem details + server timestamp:\n```json\n{\n  \"id\": 55,\n  \"kind\": \"coding_attempt\",\n  \"problem_id\": \"two-sum-3\",\n  \"deadline\": 1748603412.5,\n  \"started_at\": 1748602512.5,\n  \"status\": \"active\",\n  \"problem\": {\n    \"id\": \"two-sum-3\",\n    \"title\": \"Two sum\",\n    \"difficulty\": \"Easy\",\n    \"description\": \"Return indices of two distinct elements whose sum equals target.\",\n    \"signature\": \"def solve(nums, target):\\n    pass\",\n    \"examples\": [{\"input\": \"[2, 7, 11, 15], 9\", \"output\": \"[0, 1]\"}],\n    \"topic\": \"Hashing\",\n    \"time_limit_seconds\": 900\n  },\n  \"server_now\": 1748602512.5\n}\n```"
+          }
+        },
+        {
+          "name": "Get Active Attempt",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/coding/attempt/active", "host": ["{{baseUrl}}"], "path": ["api","coding","attempt","active"] },
+            "description": "Returns the currently active (unexpired) coding attempt, or null if none.\nUse this to restore a session after page reload."
+          }
+        },
+        {
+          "name": "Submit Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/coding/submit", "host": ["{{baseUrl}}"], "path": ["api","coding","submit"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"problem_id\": \"two-sum-3\",\n  \"attempt_id\": 55,\n  \"code\": \"def solve(nums, target):\\n    seen = {}\\n    for i, n in enumerate(nums):\\n        if target - n in seen:\\n            return [seen[target - n], i]\\n        seen[n] = i\"\n}"
+            },
+            "description": "Submit Python code for evaluation against hidden test cases.\n\n**Execution:** Docker sandbox (`placement-runner:local`):\n- `--network none` (no internet)\n- `--memory 96m`\n- `--cpus 0.5`\n- `--pids-limit 32`\n- `--read-only`\n- `--user 65534` (nobody)\n- 8 second timeout per test case\n\n**Returns:**\n```json\n{\n  \"id\": 56,\n  \"kind\": \"coding\",\n  \"problem_id\": \"two-sum-3\",\n  \"passed\": 4,\n  \"total\": 4,\n  \"score\": 100\n}\n```\n\n**Errors:**\n- 409 — attempt expired or already running\n- 422 — unknown problem or attempt mismatch\n- 503 — Docker not available"
+          }
+        },
+        {
+          "name": "End Attempt Manually",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrf}}" }],
+            "url": { "raw": "{{baseUrl}}/api/coding/attempt/55/end", "host": ["{{baseUrl}}"], "path": ["api","coding","attempt","55","end"] },
+            "description": "Manually end a coding attempt before the timer expires.\n**Returns:** `{ status: 'ended' }`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🤖 Qwen Coaching",
+      "item": [
+        {
+          "name": "Ask Coach",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-CSRF-Token", "value": "{{csrf}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/coach", "host": ["{{baseUrl}}"], "path": ["api","coach"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"quiz\",\n  \"prompt\": \"Explain the difference between SQL HAVING and WHERE clauses with examples\",\n  \"language\": \"English\"\n}"
+            },
+            "description": "Ask the local Qwen2.5-1.5B model for placement coaching.\n\n**Task types:**\n- `resume` — review resume and JD, cite evidence, suggest edits\n- `coding` — explain a problem, reasoning, edge cases, complexity\n- `quiz` — explain a topic or quiz answer; create practice questions\n- `study` — build a study plan from skills, role, and time\n- `interview` — help practise technical/behavioral interview answers\n\n**Languages:** `English` | `Hindi` | `Hinglish`\n\n**Rate limit:** 30 requests per window\n\n**Prompt:** 10–6000 characters of context (paste your resume excerpt, code, or question)\n\n**Returns:**\n```json\n{\n  \"answer\": \"WHERE filters rows before GROUP BY, so it cannot reference aggregate functions...\",\n  \"model\": \"qwen2.5:1.5b\",\n  \"task\": \"quiz\"\n}\n```\n\n**Errors:**\n- 503 — Ollama unavailable"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📖 Knowledge Library",
+      "item": [
+        {
+          "name": "Search Knowledge Articles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/knowledge?q=binary+search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","knowledge"],
+              "query": [{ "key": "q", "value": "binary search" }]
+            },
+            "description": "Full-text search over Markdown knowledge articles.\n\n**Articles available:** behavioral, dsa, python, sql\n\n**Query param:** `q` — search terms (max 120 chars); returns all articles if empty\n\n**Returns:** Top 10 articles sorted by keyword frequency:\n```json\n[\n  {\n    \"id\": \"dsa\",\n    \"title\": \"Data Structures and Algorithms\",\n    \"content\": \"# Data Structures and Algorithms\\n...\",\n    \"score\": 15\n  }\n]\n```"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏥 Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api","health"] },
+            "description": "Public health check endpoint. No authentication required.\n\n**Returns:** `{ \"status\": \"ok\", \"version\": \"1.0.0\" }`"
+          }
+        }
+      ]
+    }
+  ]
+}

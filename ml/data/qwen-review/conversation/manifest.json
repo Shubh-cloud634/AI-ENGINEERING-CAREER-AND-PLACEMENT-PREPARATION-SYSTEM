@@ -1,0 +1,11 @@
+{
+  "dataset": "OpenAssistant/oasst1",
+  "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+  "split": "train",
+  "config": null,
+  "card_license": "apache-2.0",
+  "purpose": "review-candidate",
+  "reviewed": false,
+  "requested_rows": 100,
+  "downloaded_rows": 100
+}

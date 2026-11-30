@@ -1,0 +1,18 @@
+{
+  "repo": "google-research-datasets/mbpp",
+  "limit": 1000,
+  "split": "test",
+  "config": "sanitized",
+  "domain": "coding",
+  "purpose": "evaluation-only",
+  "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "card_license": [
+    "cc-by-4.0"
+  ],
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 257,
+  "exact_duplicates_removed": 0,
+  "sha256": "cd44192c96ec1cdbee63d50913d00e653255dffa5abf0eba5e4df04d2bdd667a",
+  "bytes": 228295
+}

@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "train": 33,
+    "validation": 2,
+    "test": 5
+  },
+  "rejected": 0,
+  "unique_groups": 40,
+  "source_sha256": "9c1d59d84addf99cbe1f58a1c38e1d98cecc0e853c13e840cdedca0bc5e600bd"
+}

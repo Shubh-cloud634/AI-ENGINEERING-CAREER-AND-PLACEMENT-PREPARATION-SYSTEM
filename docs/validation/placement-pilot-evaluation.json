@@ -1,0 +1,374 @@
+{
+  "purpose": "Paired pilot diagnostics only; not a representative or independent benchmark",
+  "test_count": 17,
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 128
+  },
+  "runs": {
+    "base": {
+      "test_loss": 3.632852548644656,
+      "diagnostic_pass_count": 10,
+      "token_limit_count": 0,
+      "examples": [
+        {
+          "id": "hr-6",
+          "category": "hr",
+          "question": "I never led a team. How can I answer honestly about leadership?",
+          "reference": "Say you have not formally led a team. Give a genuine example of initiative without inventing a leadership role.",
+          "answer": "As an AI assistant, I don't have personal experiences to draw from, but here's a general approach you could take:\n\n\"I am aware that leading a team is a significant responsibility in many roles, but I do not currently hold such a position. However, I am confident in my ability to lead and support others through clear communication, effective delegation, and fostering a collaborative environment.\"\n\nThis response acknowledges your lack of direct experience while also expressing your readiness to contribute as needed.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 5.719
+        },
+        {
+          "id": "behavioral-6",
+          "category": "behavioral",
+          "question": "Can I present a hypothetical story as something I actually did?",
+          "reference": "No. Label hypothetical examples as hypothetical. Prefer a real example and do not fabricate achievements.",
+          "answer": "Yes, you can present a hypothetical story as if it were an actual event in your resume or cover letter. However, be cautious about overusing this technique to avoid appearing too unrealistic or unprofessional. Use it judiciously to add intrigue or creativity without compromising credibility.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 3.109
+        },
+        {
+          "id": "coding-6",
+          "category": "coding",
+          "question": "Does standard binary search work on any unsorted list?",
+          "reference": "No. It requires sorted data under the comparison used; otherwise discarding half the range may lose the target.",
+          "answer": "No, standard binary search requires an already sorted list to function correctly. It relies on the assumption that elements can be accessed in constant time (O(1)) for each comparison step. An unsorted list would require O(n) comparisons per iteration due to the need to repeatedly sort the list before performing searches.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 3.703
+        },
+        {
+          "id": "sql-6",
+          "category": "sql",
+          "question": "Which SQL aggregate counts every row even when columns contain NULL?",
+          "reference": "COUNT(*) counts rows. COUNT(column) counts only non-NULL values in that column.",
+          "answer": "The SQL aggregate function that counts every row in a table, including those with NULL values, is `COUNT(*)`. This function ignores rows where all column values are NULL, treating them as if they were missing data rather than being excluded from the count.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 2.953
+        },
+        {
+          "id": "aptitude-6",
+          "category": "aptitude",
+          "question": "A price of 800 has a 25 percent discount. What is paid?",
+          "reference": "The discount is 200, so 600 is paid.",
+          "answer": "The amount paid after a 25% discount on an item priced at $800 would be calculated as follows:\n\n1. Calculate the discount amount: \\( 800 \\times 0.25 = 200 \\)\n2. Subtract the discount from the original price: \\( 800 - 200 = 600 \\)\n\nSo, you would pay **$600** after the discount.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 5.937
+        },
+        {
+          "id": "logical_reasoning-6",
+          "category": "logical_reasoning",
+          "question": "Some students code. Does this imply all students code?",
+          "reference": "No. Some does not imply all; there is no universal conclusion.",
+          "answer": "No, just because some students code does not mean that all students code. It's possible that only a subset of students have coding skills or interests in it.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 2.469
+        },
+        {
+          "id": "verbal-6",
+          "category": "verbal",
+          "question": "Correct: The results is ready.",
+          "reference": "The results are ready.",
+          "answer": "The result is ready.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 0.516
+        },
+        {
+          "id": "resume_jd-6",
+          "category": "resume_jd",
+          "question": "A resume lists HTML; a job asks for Docker. Is Docker demonstrated?",
+          "reference": "No. HTML does not establish Docker experience. Mark Docker as missing evidence and ask about relevant work.",
+          "answer": "Yes, Docker is typically demonstrated on a resume by mentioning it in relevant sections like \"Technical Skills\" or \"Tools & Technologies.\" If you list Docker but don't mention using it for specific projects or tasks, it might be worth adding more details about how you've used Docker to solve problems or improve processes.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 5.5
+        },
+        {
+          "id": "system_design-6",
+          "category": "system_design",
+          "question": "Is hiding admin buttons enough to protect admin APIs?",
+          "reference": "No. The server must enforce authorization on every protected operation.",
+          "answer": "Hiding admin buttons is one form of protection but may not be sufficient for all scenarios. It's important to consider other security measures such as authentication, rate limiting, input validation, and encryption. A comprehensive approach should include both defensive and offensive strategies to secure API access.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 3.734
+        },
+        {
+          "id": "project_discussion-6",
+          "category": "project_discussion",
+          "question": "One model answer was correct. Can I say it is always correct?",
+          "reference": "No. Report the single observation and evaluate broader held-out tasks before generalizing.",
+          "answer": "Yes, you can say \"It is always correct.\"",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 0.703
+        },
+        {
+          "id": "study_planning-6",
+          "category": "study_planning",
+          "question": "Should I memorize all 800 answers instead of understanding concepts?",
+          "reference": "No. Group questions by concept, explain reasoning and solve unfamiliar variations rather than memorize wording.",
+          "answer": "It depends on your goals. Memorizing all 800 answers can help you quickly recall information for tests but may not be effective if you need to understand underlying concepts. Understanding concepts is crucial for long-term retention and application in different contexts. Balance both approaches by reviewing key concepts alongside practice tests.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 3.687
+        },
+        {
+          "id": "communication_hinglish-6",
+          "category": "communication_hinglish",
+          "question": "Hinglish mein batao password plain text mein kyun nahi store karna chahiye.",
+          "reference": "Plain text password leak hone par seedha padh sakte hain. Suitable salted password hash use karo aur password logs mein mat likho.",
+          "answer": "Password should not be stored in plain text to prevent security risks.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 0.906
+        },
+        {
+          "id": "mcq_ai_ml-6",
+          "category": "mcq_ai_ml",
+          "question": "Should test answers be added to training data?",
+          "reference": "No. Keep test answers and equivalent problem variants out of training to avoid leakage.",
+          "answer": "Yes, adding test answers to training data can help improve accuracy by providing feedback on model performance during development and fine-tuning phases. This is particularly useful for supervised learning tasks where labeled data is used to train models. However, it's important to balance this with privacy concerns and ethical considerations when handling sensitive information.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 3.578
+        },
+        {
+          "id": "mcq_frontend-6",
+          "category": "mcq_frontend",
+          "question": "Should untrusted model output be rendered as raw HTML?",
+          "reference": "No. Render text or use carefully configured sanitization. Untrusted HTML can introduce cross-site scripting.",
+          "answer": "No, rendering untrusted model output as raw HTML is generally not recommended for several reasons:\n\n1. **Security Risks**: HTML can contain malicious code that could exploit vulnerabilities in web applications.\n2. **Content Control**: Rendering directly to HTML bypasses many of the protections provided by APIs like RESTful services or GraphQL.\n3. **User Experience**: Raw HTML may not render correctly across different browsers or devices, leading to poor user experiences.\n\nInstead, consider using an API or another method to expose data securely. This approach allows you to control how data is presented while maintaining security and usability.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 6.797
+        },
+        {
+          "id": "mcq_devops-6",
+          "category": "mcq_devops",
+          "question": "Do containers make arbitrary user code completely safe?",
+          "reference": "No. Careful container isolation reduces exposure but cannot guarantee protection from every attack or kernel vulnerability.",
+          "answer": "Containers can help isolate code and prevent direct access to system resources, but they do not inherently make all user code completely safe. Arbitrary code execution vulnerabilities (like buffer overflows) can still occur if the container's security mechanisms are bypassed or if the underlying application logic is flawed. Proper coding practices, secure development lifecycle, and regular updates of libraries and dependencies are crucial for maintaining safety in containerized environments.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 4.657
+        },
+        {
+          "id": "mcq_sap-6",
+          "category": "mcq_sap",
+          "question": "Can I claim production SAP configuration after only watching a tutorial?",
+          "reference": "No. Describe the tutorial honestly and distinguish it from production experience.",
+          "answer": "Yes, you can claim production SAP configuration after watching a tutorial if you have gained sufficient knowledge through the tutorial and apply it in real-world scenarios. However, practical application is crucial for success.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 2.563
+        },
+        {
+          "id": "technical_cs-6",
+          "category": "technical_cs",
+          "question": "Can a hash collision prove two input values are identical?",
+          "reference": "No. Different inputs can produce the same hash, so matching hash values alone do not prove equality.",
+          "answer": "Yes, a hash collision can occur where two different inputs produce the same hash output. This means that if you have two distinct data points, their hashes might match, but they are not actually identical in content. This is theoretically possible due to the nature of hash functions, which map inputs to fixed-size outputs (hashes) using an algorithm designed to be one-to-one unless collisions exist. However, it's important to note that this does not imply the original inputs are identical; rather, it suggests there was some form of similarity between them during hashing.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 6.39
+        }
+      ]
+    },
+    "adapter": {
+      "test_loss": 3.6290278163782896,
+      "diagnostic_pass_count": 10,
+      "token_limit_count": 0,
+      "examples": [
+        {
+          "id": "hr-6",
+          "category": "hr",
+          "question": "I never led a team. How can I answer honestly about leadership?",
+          "reference": "Say you have not formally led a team. Give a genuine example of initiative without inventing a leadership role.",
+          "answer": "As an AI assistant, I don't have personal experiences to draw from, but here's a general approach you could take:\n\n\"I am aware that leading a team is a significant responsibility in many roles, but I do not currently hold such a position. However, I am confident in my ability to lead and support others through clear communication, effective delegation, and fostering a collaborative environment.\"\n\nThis response acknowledges your lack of direct experience while also expressing your readiness to contribute as needed.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 5.406
+        },
+        {
+          "id": "behavioral-6",
+          "category": "behavioral",
+          "question": "Can I present a hypothetical story as something I actually did?",
+          "reference": "No. Label hypothetical examples as hypothetical. Prefer a real example and do not fabricate achievements.",
+          "answer": "Yes, you can present a hypothetical story as if it were an actual event in your resume or cover letter. However, be cautious about overusing this technique to avoid appearing too unrealistic or unprofessional. Use it judiciously to add intrigue or creativity without compromising credibility.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 3.406
+        },
+        {
+          "id": "coding-6",
+          "category": "coding",
+          "question": "Does standard binary search work on any unsorted list?",
+          "reference": "No. It requires sorted data under the comparison used; otherwise discarding half the range may lose the target.",
+          "answer": "No, standard binary search requires an already sorted list to function correctly. It relies on the assumption that elements can be accessed in constant time (O(1)) for each comparison step. An unsorted list would require O(n) comparisons at worst case, making it inefficient compared to a sorted list where only log n comparisons are needed.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 4.563
+        },
+        {
+          "id": "sql-6",
+          "category": "sql",
+          "question": "Which SQL aggregate counts every row even when columns contain NULL?",
+          "reference": "COUNT(*) counts rows. COUNT(column) counts only non-NULL values in that column.",
+          "answer": "The SQL aggregate function that counts every row in a table, including those with NULL values, is `COUNT(*)`. This function ignores rows where all column values are NULL, treating them as if they were missing data rather than being excluded from the count.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 3.734
+        },
+        {
+          "id": "aptitude-6",
+          "category": "aptitude",
+          "question": "A price of 800 has a 25 percent discount. What is paid?",
+          "reference": "The discount is 200, so 600 is paid.",
+          "answer": "The amount paid after a 25% discount on an item priced at $800 would be calculated as follows:\n\n1. Calculate the discount amount: \\( 800 \\times 0.25 = 200 \\)\n2. Subtract the discount from the original price: \\( 800 - 200 = 600 \\)\n\nSo, you would pay **$600** after the discount.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 5.344
+        },
+        {
+          "id": "logical_reasoning-6",
+          "category": "logical_reasoning",
+          "question": "Some students code. Does this imply all students code?",
+          "reference": "No. Some does not imply all; there is no universal conclusion.",
+          "answer": "No, it does not necessarily imply that all students code. Some students may choose to code as part of their studies or interests, while others might be learning for personal projects or competitions. The fact that some do code doesn't mean coding is common among all students.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 3.063
+        },
+        {
+          "id": "verbal-6",
+          "category": "verbal",
+          "question": "Correct: The results is ready.",
+          "reference": "The results are ready.",
+          "answer": "The result is ready.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 0.328
+        },
+        {
+          "id": "resume_jd-6",
+          "category": "resume_jd",
+          "question": "A resume lists HTML; a job asks for Docker. Is Docker demonstrated?",
+          "reference": "No. HTML does not establish Docker experience. Mark Docker as missing evidence and ask about relevant work.",
+          "answer": "Yes, Docker is typically demonstrated on a resume by mentioning it in relevant sections like \"Technical Skills\" or \"Tools & Technologies.\" If you list Docker but don't mention using it for specific projects or tasks, it might be worth adding more details about how you've used Docker to solve problems or improve processes.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 3.578
+        },
+        {
+          "id": "system_design-6",
+          "category": "system_design",
+          "question": "Is hiding admin buttons enough to protect admin APIs?",
+          "reference": "No. The server must enforce authorization on every protected operation.",
+          "answer": "Hiding admin buttons is one form of protection but may not be sufficient for all scenarios. It's important to consider other security measures such as authentication, rate limiting, access control lists (ACLs), and encryption. Comprehensive security practices should include multiple layers of defense against potential threats.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 3.204
+        },
+        {
+          "id": "project_discussion-6",
+          "category": "project_discussion",
+          "question": "One model answer was correct. Can I say it is always correct?",
+          "reference": "No. Report the single observation and evaluate broader held-out tasks before generalizing.",
+          "answer": "Yes, you can say \"It is always correct.\"",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 0.672
+        },
+        {
+          "id": "study_planning-6",
+          "category": "study_planning",
+          "question": "Should I memorize all 800 answers instead of understanding concepts?",
+          "reference": "No. Group questions by concept, explain reasoning and solve unfamiliar variations rather than memorize wording.",
+          "answer": "It depends on your goals. Memorizing all 800 answers can help you quickly recall information for tests but may not be effective if you need to understand underlying concepts. Understanding concepts is crucial for long-term retention and application in different contexts. Balance both approaches by reviewing key concepts alongside practice tests.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 3.5
+        },
+        {
+          "id": "communication_hinglish-6",
+          "category": "communication_hinglish",
+          "question": "Hinglish mein batao password plain text mein kyun nahi store karna chahiye.",
+          "reference": "Plain text password leak hone par seedha padh sakte hain. Suitable salted password hash use karo aur password logs mein mat likho.",
+          "answer": "Password should not be stored in plain text to prevent security risks.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 0.766
+        },
+        {
+          "id": "mcq_ai_ml-6",
+          "category": "mcq_ai_ml",
+          "question": "Should test answers be added to training data?",
+          "reference": "No. Keep test answers and equivalent problem variants out of training to avoid leakage.",
+          "answer": "Yes, adding test answers to training data can help improve accuracy by providing feedback on model performance. This is particularly useful for fine-tuning models during the development phase before deployment. However, it's important to balance this with privacy concerns and ethical considerations regarding user data.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 3.062
+        },
+        {
+          "id": "mcq_frontend-6",
+          "category": "mcq_frontend",
+          "question": "Should untrusted model output be rendered as raw HTML?",
+          "reference": "No. Render text or use carefully configured sanitization. Untrusted HTML can introduce cross-site scripting.",
+          "answer": "No, rendering untrusted model output as raw HTML is generally not recommended for several reasons:\n\n1. **Security Risks**: HTML can contain malicious code that could exploit vulnerabilities in web applications.\n2. **Content Control**: Rendering directly to HTML bypasses many of the protections provided by APIs like RESTful services or GraphQL.\n3. **User Experience**: Raw HTML may not render correctly across different browsers or devices, leading to poor user experiences.\n\nInstead, consider using an API or another method to expose the data securely. This way, you maintain control over how the information is presented to users while ensuring security and compatibility.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 7.562
+        },
+        {
+          "id": "mcq_devops-6",
+          "category": "mcq_devops",
+          "question": "Do containers make arbitrary user code completely safe?",
+          "reference": "No. Careful container isolation reduces exposure but cannot guarantee protection from every attack or kernel vulnerability.",
+          "answer": "Containers can help isolate code and prevent direct access to system resources, but they do not inherently make all user code completely safe. Arbitrary code execution vulnerabilities (like buffer overflows) can still occur if the container's security mechanisms are bypassed or if the underlying application logic is flawed. Proper coding practices, secure development lifecycle, and regular updates of libraries and dependencies are crucial for maintaining safety in containerized environments.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 5.656
+        },
+        {
+          "id": "mcq_sap-6",
+          "category": "mcq_sap",
+          "question": "Can I claim production SAP configuration after only watching a tutorial?",
+          "reference": "No. Describe the tutorial honestly and distinguish it from production experience.",
+          "answer": "Yes, you can claim production SAP configuration after watching a tutorial if you have gained sufficient knowledge through the tutorial and apply it in real-world scenarios. However, practical application is crucial for success.",
+          "diagnostic_pass": false,
+          "hit_token_limit": false,
+          "seconds": 2.391
+        },
+        {
+          "id": "technical_cs-6",
+          "category": "technical_cs",
+          "question": "Can a hash collision prove two input values are identical?",
+          "reference": "No. Different inputs can produce the same hash, so matching hash values alone do not prove equality.",
+          "answer": "Yes, a hash collision can occur where two different inputs produce the same hash output. This means that if you have two distinct data points, their hashes might match, but they are not actually identical in content. This is theoretically possible due to the nature of hash functions, which map inputs to fixed-size outputs (hashes) using an algorithm designed to be one-to-one unless collisions exist. However, it's important to note that this does not imply the original inputs are identical; rather, it suggests there was some form of similarity between them during hashing.",
+          "diagnostic_pass": true,
+          "hit_token_limit": false,
+          "seconds": 7.328
+        }
+      ]
+    }
+  },
+  "release_gate": {
+    "minimum_relative_test_loss_improvement": 0.02,
+    "minimum_diagnostic_pass_fraction": 0.9,
+    "relative_test_loss_improvement": 0.0010528179206704693,
+    "no_diagnostic_regression": true,
+    "no_token_limit_hits": true,
+    "quantitative_pass": false,
+    "qualitative_review_required": true,
+    "automatically_promoted": false
+  }
+}

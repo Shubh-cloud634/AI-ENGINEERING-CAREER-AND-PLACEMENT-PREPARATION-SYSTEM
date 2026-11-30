@@ -1,0 +1,15 @@
+{
+  "repo": "DSMJ910/hinglish-instruct-10k",
+  "limit": 5000,
+  "split": "train",
+  "domain": "Hinglish communication",
+  "purpose": "review-candidate",
+  "revision": "39686808306eb6d898c8f7e86dfa93549e4ef23b",
+  "card_license": "apache-2.0",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 5000,
+  "exact_duplicates_removed": 0,
+  "sha256": "4e8e74431f1e415254ca8592f726edf0b4a43299551f5626c6dc6c128bd2c976",
+  "bytes": 5461522
+}

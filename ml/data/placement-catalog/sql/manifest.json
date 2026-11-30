@@ -1,0 +1,16 @@
+{
+  "repo": "b-mc2/sql-create-context",
+  "limit": 10000,
+  "split": "train",
+  "domain": "SQL/DBMS",
+  "purpose": "review-candidate",
+  "file": "sql_create_context_v4.json",
+  "revision": "9d80a6a118b838d9defc3798d659a54a2ac2ff37",
+  "card_license": "cc-by-4.0",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 10000,
+  "exact_duplicates_removed": 0,
+  "sha256": "c273542782b093b19b2e44a6c0f55ff04c8cf4cd8e4a8a1ce146569eb6d270dd",
+  "bytes": 5643155
+}

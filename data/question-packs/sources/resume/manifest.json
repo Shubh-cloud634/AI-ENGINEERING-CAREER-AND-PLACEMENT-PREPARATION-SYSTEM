@@ -1,0 +1,15 @@
+{
+  "repo": "michaelozon/candidate-matching-synthetic",
+  "limit": 10000,
+  "split": "resumes",
+  "domain": "resume skills",
+  "purpose": "review-candidate",
+  "revision": "178ab864dcad9910c5670d43e4bdbbb901a11f18",
+  "card_license": "mit",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 10000,
+  "exact_duplicates_removed": 0,
+  "sha256": "b2e7b80ca50e9fbd1debbcc0333cd3642ba63f0c3f5286860362bdca0bc65176",
+  "bytes": 8588895
+}

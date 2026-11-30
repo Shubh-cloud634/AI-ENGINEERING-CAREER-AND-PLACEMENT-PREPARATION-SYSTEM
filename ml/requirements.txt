@@ -1,0 +1,9 @@
+# Install in a separate Python 3.11/3.12 ML environment; do not burden the web API.
+torch>=2.6,<3
+transformers>=4.51,<5
+peft>=0.15,<1
+tokenizers>=0.21,<1
+datasets>=3,<5
+pytest>=8,<10
+
+numpy>=2,<3

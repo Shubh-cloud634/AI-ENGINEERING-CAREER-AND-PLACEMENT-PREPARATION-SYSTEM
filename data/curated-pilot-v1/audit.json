@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "train": 68,
+    "validation": 17,
+    "test": 17
+  },
+  "unique_ids": 102,
+  "cross_split_exact_prompt_duplicates": 0,
+  "cross_split_word_jaccard_at_least_0_65": [],
+  "authored_arithmetic_and_sql_checks": "passed",
+  "review_scope": "Assistant editorial review, not independent human or exhaustive semantic review",
+  "hashes": {
+    "train": "d9d089f531d8cfcf1ada9ddff6620f39275b6527c09501319c593d1e19980f58",
+    "validation": "731825e4223c2addc213aa36576cde92ee020c540f255354a514159af8d3ee62",
+    "test": "69b25d6c9105485f7a3b9d8fa1e127693910b2f0059848874c82134a9bc5652a"
+  }
+}

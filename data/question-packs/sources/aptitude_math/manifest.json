@@ -1,0 +1,18 @@
+{
+  "repo": "openai/gsm8k",
+  "limit": 10000,
+  "split": "train",
+  "config": "main",
+  "domain": "quantitative aptitude",
+  "purpose": "review-candidate",
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "card_license": [
+    "mit"
+  ],
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 7473,
+  "exact_duplicates_removed": 0,
+  "sha256": "40c4870b727345b9c26a062ec1f66f1befb364a6347945a332b79a98db175d91",
+  "bytes": 6164701
+}

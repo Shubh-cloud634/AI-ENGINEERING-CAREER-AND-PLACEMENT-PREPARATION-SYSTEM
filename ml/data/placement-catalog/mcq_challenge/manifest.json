@@ -1,0 +1,18 @@
+{
+  "repo": "allenai/ai2_arc",
+  "limit": 5000,
+  "split": "train",
+  "config": "ARC-Challenge",
+  "domain": "science MCQ/reasoning",
+  "purpose": "review-candidate-share-alike",
+  "revision": "210d026faf9955653af8916fad021475a3f00453",
+  "card_license": [
+    "cc-by-sa-4.0"
+  ],
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 1119,
+  "exact_duplicates_removed": 0,
+  "sha256": "af7deb922c8c5d7f6d50337d02846081cbce03764357ee84173a4eacdaff1e9d",
+  "bytes": 741430
+}

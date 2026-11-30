@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "train": 68,
+    "validation": 17,
+    "test": 17
+  },
+  "review": "assistant editorial review; not independent human annotation",
+  "purpose": "small placement-domain pilot, not a representative quality benchmark",
+  "split_method": "four training, one validation, one test target per category fixed before training",
+  "public_pack_rows_autoapproved": 0
+}

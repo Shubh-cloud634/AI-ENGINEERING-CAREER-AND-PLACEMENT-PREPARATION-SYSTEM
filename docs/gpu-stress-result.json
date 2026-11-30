@@ -1,0 +1,14 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "sequence_length": 256,
+  "supervised_tokens": 128,
+  "loss": 0.5217915773391724,
+  "reloaded_adapter": true,
+  "only_head_lora_trainable": true,
+  "frozen_parameters_have_no_gradients": true,
+  "sampled_embedding_rows_unchanged": true,
+  "adapter_updated": true,
+  "peak_gpu_allocated_mib": 2006.78759765625,
+  "peak_gpu_reserved_mib": 2056.0,
+  "note": "Synthetic stress step only; weights from this step are not saved or promoted."
+}

@@ -1,0 +1,16 @@
+{
+  "repo": "sahil2801/CodeAlpaca-20k",
+  "limit": 5000,
+  "split": "train",
+  "domain": "coding instructions",
+  "purpose": "review-candidate",
+  "file": "code_alpaca_20k.json",
+  "revision": "152bb5e9a29651266b018106053980070a0521a1",
+  "card_license": "cc-by-4.0",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 5000,
+  "exact_duplicates_removed": 0,
+  "sha256": "f40df693488330466d1dc4083682e6939e0648b936db89b873bdb5c03969482d",
+  "bytes": 3151979
+}

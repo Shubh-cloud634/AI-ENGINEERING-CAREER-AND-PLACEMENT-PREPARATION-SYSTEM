@@ -1,0 +1,16 @@
+{
+  "repo": "adithegod/asked_before_cs_interview_questions",
+  "limit": 10000,
+  "split": "train",
+  "config": "questions",
+  "domain": "CS/behavioral/aptitude/verbal",
+  "purpose": "question-only",
+  "revision": "653c32737a186e216f4d7b8e7ce8bd27b865f4f2",
+  "card_license": "cc-by-4.0",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 1770,
+  "exact_duplicates_removed": 0,
+  "sha256": "b74567978120eb500f97031960f0421361aa65b17595247db3d584771a3a5ab3",
+  "bytes": 1679727
+}

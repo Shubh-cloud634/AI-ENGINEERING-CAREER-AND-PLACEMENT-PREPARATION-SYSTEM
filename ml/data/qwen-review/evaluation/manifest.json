@@ -1,0 +1,11 @@
+{
+  "dataset": "google-research-datasets/mbpp",
+  "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "split": "test",
+  "config": "sanitized",
+  "card_license": "cc-by-4.0",
+  "purpose": "evaluation-only",
+  "reviewed": false,
+  "requested_rows": 100,
+  "downloaded_rows": 100
+}

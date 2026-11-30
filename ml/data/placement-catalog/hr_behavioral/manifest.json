@@ -1,0 +1,14 @@
+{
+  "repo": "MUGILAN33/hr-interview-dataset",
+  "limit": 10000,
+  "split": "train",
+  "domain": "HR/behavioral answers",
+  "purpose": "quarantine-license-unverified",
+  "file": "hr_interview_questions_dataset.json",
+  "revision": "c8680d75526a6c63298c1a71a0e5dc325cfeae7f",
+  "card_license": null,
+  "reviewed": false,
+  "status": "excluded",
+  "card_note": "EntryNotFoundError",
+  "reason": "No license; 1.2 GB source download cancelled. Use original question-only HR/behavioral packs."
+}

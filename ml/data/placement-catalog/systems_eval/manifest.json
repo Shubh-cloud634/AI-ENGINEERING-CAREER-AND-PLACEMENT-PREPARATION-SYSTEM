@@ -1,0 +1,16 @@
+{
+  "repo": "Max00035/ml-systems-interview-bench",
+  "limit": 1000,
+  "split": "train",
+  "domain": "ML systems interview",
+  "purpose": "evaluation-only",
+  "file": "data/questions.jsonl",
+  "revision": "891a8edfcfea178790ceab6cee8fa51eda708af8",
+  "card_license": "apache-2.0",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 30,
+  "exact_duplicates_removed": 0,
+  "sha256": "35e5e2c9b9b1bcbe32d4b00ef41d02464dfa7010833328efb76815ecf54d8b70",
+  "bytes": 63568
+}

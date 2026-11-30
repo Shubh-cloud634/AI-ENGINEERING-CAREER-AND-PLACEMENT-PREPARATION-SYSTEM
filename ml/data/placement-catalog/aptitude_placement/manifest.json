@@ -1,0 +1,15 @@
+{
+  "repo": "Prathamesh25/aptitude-qa-dataset",
+  "limit": 5000,
+  "split": "train",
+  "domain": "placement aptitude/reasoning",
+  "purpose": "review-candidate",
+  "revision": "7d42f47480a84445215eb35b9ca724e74a76255b",
+  "card_license": "apache-2.0",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 1766,
+  "exact_duplicates_removed": 3,
+  "sha256": "78bcc7abab3917ccecf8e049347995ab5aa4aff0d3e08f1c86c0eae948c8e161",
+  "bytes": 1221093
+}

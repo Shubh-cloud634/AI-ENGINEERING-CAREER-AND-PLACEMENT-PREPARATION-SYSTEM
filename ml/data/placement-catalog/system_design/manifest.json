@@ -1,0 +1,15 @@
+{
+  "repo": "devpkprajapati/ai-system-design-instruct",
+  "limit": 1000,
+  "split": "train",
+  "domain": "AI system design",
+  "purpose": "review-candidate",
+  "revision": "6d58a98c9729706100d47995e6634b1400ff4d52",
+  "card_license": "mit",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 60,
+  "exact_duplicates_removed": 0,
+  "sha256": "68b5200bac1f05a2aa1e15c44457b7278659719f40a5b67d070cb7e93c600318",
+  "bytes": 979301
+}

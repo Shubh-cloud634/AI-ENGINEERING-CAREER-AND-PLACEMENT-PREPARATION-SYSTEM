@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Q&amp;A Answers – AI Placement Prep System</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; font-size: 9.5pt; color: #111; line-height: 1.45; }
+  h1 { font-size: 13pt; text-align: center; margin-bottom: 3px; color: #1a237e; }
+  .subtitle { text-align: center; font-size: 8.5pt; color: #555; margin-bottom: 10px; }
+  .warning { background: #fff3e0; border-left: 3px solid #e65100; padding: 5px 8px; font-size: 8.5pt; margin-bottom: 10px; border-radius: 2px; }
+  h2 { font-size: 10pt; color: #0d47a1; background: #e8eaf6; padding: 3px 7px; margin: 10px 0 5px 0; border-radius: 2px; }
+  .qa { margin-bottom: 7px; padding: 5px 7px; border: 1px solid #e0e0e0; border-radius: 3px; break-inside: avoid; }
+  .qnum { font-weight: bold; color: #0d47a1; font-size: 9pt; }
+  .qtitle { font-weight: bold; color: #333; font-size: 8.5pt; display: inline; }
+  .ans { margin-top: 3px; }
+  .ans p { margin: 1px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 3px 0; }
+  th { background: #c5cae9; padding: 3px 5px; text-align: left; }
+  td { padding: 2px 5px; border-bottom: 1px solid #eee; }
+  .pass { color: #2e7d32; font-weight: bold; }
+  .fail { color: #c62828; font-weight: bold; }
+  .na { color: #757575; font-style: italic; }
+  .note { font-size: 8pt; color: #555; font-style: italic; }
+  .pill { display: inline-block; background: #e8f5e9; color: #1b5e20; border-radius: 10px; padding: 1px 7px; font-size: 8pt; font-weight: bold; }
+  .pill-warn { background: #fce4ec; color: #880e4f; }
+</style>
+</head>
+<body>
+
+<h1>Project Report — Answers to All Highlighted Questions</h1>
+<div class="subtitle">AI Engineering Career and Placement Preparation System &nbsp;|&nbsp; B.Tech CSE Final Year</div>
+
+<div class="warning">
+  ⚠ <strong>Note:</strong> The report template was written for a Keras/Firebase/Android system. The <em>actual</em> system is React + FastAPI + SQLite + PyTorch/QLoRA. Several template questions (accuracy, Keras params, Android, Firestore) are <span class="na">not applicable</span> and are honestly marked below.
+</div>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<h2>Chapter 3 — System Analysis and Design</h2>
+
+<div class="qa">
+  <span class="qnum">Q1</span> &nbsp;<span class="qtitle">3.7 Database Design — Firestore collections and fields</span>
+  <div class="ans">
+    <p><span class="na">No Firestore.</span> Database is local <strong>SQLite</strong> (<code>backend/placement.db</code>) with 3 tables:</p>
+    <table>
+      <tr><th>Table</th><th>Fields</th></tr>
+      <tr><td><strong>users</strong></td><td>id, email (unique), name, password_hash (Argon2id), role, profile (JSON)</td></tr>
+      <tr><td><strong>sessions</strong></td><td>token_hash (SHA-256, PK), user_id, csrf, expires</td></tr>
+      <tr><td><strong>records</strong></td><td>id, user_id, kind, data (JSON), created — kind ∈ {resume, quiz, interview, coding, self-assessment, …}</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q2</span> &nbsp;<span class="qtitle">3.8 Dataset — source, licence, record count, categories K</span>
+  <div class="ans">
+    <p><strong>(a) Source &amp; licence:</strong> Primary — Rudra Kumar Gupta PrepMaster (Kaggle/HuggingFace, <strong>MIT</strong>); CodeAlpaca-20k (<strong>CC-BY-4.0</strong>); SQL Create Context (<strong>CC-BY-4.0</strong>); GSM8k (<strong>MIT</strong>); Hinglish Instruct 10k (<strong>Apache-2.0</strong>); others. Raw catalog: 59,046 rows from 14 HuggingFace sources.</p>
+    <p><strong>(b) Final cleaned records:</strong> <strong>13,600</strong> questions (17 × 800); fine-tuning pilot: <strong>102</strong> reviewed examples.</p>
+    <p><strong>(c) K = 17 categories:</strong> mcq_ai_ml, mcq_frontend, mcq_devops, mcq_sap, coding, sql, aptitude, technical_cs, behavioral, system_design, verbal, hr, project_discussion, study_planning, logical_reasoning, resume_jd, communication_hinglish.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q3</span> &nbsp;<span class="qtitle">3.8 Feature selection — number of input features n</span>
+  <div class="ans">
+    <p><span class="na">Not applicable.</span> This is a <strong>generative LLM</strong> (Qwen2.5-1.5B), not a tabular classifier. Input is a tokenized chat-format text prompt (max 256 tokens during training, 4096 tokens at inference). There is no fixed numeric feature vector n.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q4</span> &nbsp;<span class="qtitle">3.9 Deep Learning Model — trainable parameters (model.summary)</span>
+  <div class="ans">
+    <p><span class="na">No Keras model.summary().</span> Framework is <strong>PyTorch + PEFT</strong>. Verified from <code>validation/placement-pilot-training.json</code>:</p>
+    <table>
+      <tr><th>Scope</th><th>Count</th></tr>
+      <tr><td>Trainable parameters (LoRA A + B on lm_head only)</td><td><strong>613,888</strong></td></tr>
+      <tr><td>Total frozen base parameters</td><td><strong>889,230,336</strong></td></tr>
+      <tr><td>Trainable fraction</td><td>0.069%</td></tr>
+    </table>
+    <p class="note">Report formula 128n + 65K + 8384 describes an old Keras MLP — does not apply here.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q5</span> &nbsp;<span class="qtitle">3.10 Training — optimiser, learning rate, batch size, epochs</span>
+  <div class="ans">
+    <table>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      <tr><td>Optimiser</td><td><strong>AdamW</strong></td></tr>
+      <tr><td>Learning rate</td><td><strong>0.0001</strong> (1e-4)</td></tr>
+      <tr><td>Batch size</td><td><strong>1</strong> (gradient accumulation = 16, effective = 16)</td></tr>
+      <tr><td>Epochs</td><td><strong>2</strong></td></tr>
+      <tr><td>LoRA rank</td><td>4</td></tr>
+      <tr><td>Quantization</td><td>QLoRA NF4</td></tr>
+      <tr><td>Context length</td><td>256 tokens</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q6</span> &nbsp;<span class="qtitle">3.11 Resume Analysis — PDF extraction library</span>
+  <div class="ans">
+    <p><strong>pypdf 6.21.2</strong> (PDF) &nbsp;and&nbsp; <strong>python-docx 1.2.0</strong> (DOCX). Endpoint: <code>POST /api/resumes/parse</code>. Rejects non-PDF/DOCX with HTTP 415; enforces 2 MB size limit (HTTP 413); validates PDF structure (HTTP 422 on corrupt file).</p>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<h2>Chapter 4 — Implementation and Testing</h2>
+
+<div class="qa">
+  <span class="qnum">Q7</span> &nbsp;<span class="qtitle">4.1 Table 4.1 — Python data libraries</span>
+  <div class="ans">
+    <p><strong>pandas</strong> (cleaning, CSV/JSONL I/O) &nbsp;·&nbsp; <strong>NumPy</strong> (numerical ops, seed) &nbsp;·&nbsp; <strong>HuggingFace datasets</strong> (download from Hub) &nbsp;·&nbsp; <strong>scikit-learn</strong> (GroupShuffleSplit) &nbsp;·&nbsp; <strong>PyTorch</strong> (tensors, DataLoader) &nbsp;·&nbsp; <strong>transformers</strong> (tokenizer, model) &nbsp;·&nbsp; <strong>peft</strong> (LoRA) &nbsp;·&nbsp; <strong>bitsandbytes</strong> (NF4 quantisation)</p>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q8</span> &nbsp;<span class="qtitle">4.2 Development Environment</span>
+  <div class="ans">
+    <table>
+      <tr><th>Item</th><th>Actual value</th></tr>
+      <tr><td>Android emulator / phone</td><td><span class="na">Not applicable — no Android component</span></td></tr>
+      <tr><td>Training machine</td><td>Personal laptop · NVIDIA RTX 3050 (4 GB VRAM) · ~16 GB RAM · Windows</td></tr>
+      <tr><td>Python version</td><td>3.12</td></tr>
+      <tr><td>TensorFlow / Keras</td><td><span class="na">Not used</span></td></tr>
+      <tr><td>PyTorch</td><td>2.8.0+cu128</td></tr>
+      <tr><td>Transformers / PEFT</td><td>4.57.6 / 0.21.2</td></tr>
+      <tr><td>FastAPI / SQLAlchemy</td><td>0.162.0 / 2.1.6</td></tr>
+      <tr><td>Source code location</td><td>Local: <code>C:\Users\shubh\OneDrive\Desktop\Major-1</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q9–Q14</span> &nbsp;<span class="qtitle">4.7 Table 4.2 — Test Results T1 to T6</span>
+  <div class="ans">
+    <table>
+      <tr><th>Test</th><th>Description</th><th>Result</th></tr>
+      <tr><td>T1</td><td>Register with valid name, email and password</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td>T2</td><td>Register with already-used email</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td>T3</td><td>Log in with correct details</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td>T4</td><td>Log in with wrong password → HTTP 401</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td>T5</td><td>Save and reopen profile (PUT /api/profile)</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td>T6</td><td>Upload PDF resume; reject .exe, corrupt PDF, &gt;2 MB</td><td><span class="pass">PASS</span></td></tr>
+    </table>
+    <p class="note">All 15 backend tests passed (pytest, in-memory SQLite). Verified in PLACEMENT_PILOT_REPORT.md.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q15</span> &nbsp;<span class="qtitle">4.7 Table 4.2 — T7: Run model on test set</span>
+  <div class="ans">
+    <p><span class="pill">DONE</span> &nbsp; Paired base + adapter evaluation on 17-example held-out set completed. Evidence: <code>validation/placement-pilot-evaluation.json</code>.</p>
+    <table>
+      <tr><th>Metric</th><th>Frozen base</th><th>Adapter</th></tr>
+      <tr><td>Held-out test loss</td><td>3.632853</td><td>3.629028</td></tr>
+      <tr><td>Keyword diagnostic pass</td><td>10 / 17</td><td>10 / 17</td></tr>
+    </table>
+    <p class="note">Adapter failed predeclared ≥2% improvement gate (actual: 0.1053%) → not promoted to production.</p>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<h2>Chapter 5 — Results and Discussion</h2>
+
+<div class="qa">
+  <span class="qnum">Q16</span> &nbsp;<span class="qtitle">5.1 Experimental Setup</span>
+  <div class="ans">
+    <table>
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>Total pilot examples</td><td>102 (reviewed)</td></tr>
+      <tr><td>Split (train / val / test)</td><td>68 / 17 / 17 ≈ 67 / 17 / 17 %</td></tr>
+      <tr><td>Categories K</td><td>17 (one example per category per split)</td></tr>
+      <tr><td>Input n</td><td>Free-text tokens — no fixed n</td></tr>
+      <tr><td>Training hardware</td><td>Local laptop · RTX 3050 · 4 GB VRAM · Windows</td></tr>
+      <tr><td>Training time</td><td>Minutes per epoch on 68 examples (no cloud used)</td></tr>
+      <tr><td>Peak GPU memory</td><td>1991.93 MiB allocated / 2058 MiB reserved</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q17–Q20</span> &nbsp;<span class="qtitle">5.3 Table 5.1 — Training Runs</span>
+  <div class="ans">
+    <p class="note">Only <strong>one production training run</strong> was performed. No multi-run ablation was done. The report's Run 1/2/3 format does not apply. Use the actual epoch-by-epoch loss from <code>validation/placement-pilot-training.json</code>:</p>
+    <table>
+      <tr><th>Stage</th><th>Validation Loss</th><th>Perplexity</th></tr>
+      <tr><td>Before training (baseline)</td><td>4.202124</td><td>—</td></tr>
+      <tr><td>After Epoch 1</td><td>4.200809</td><td>66.74</td></tr>
+      <tr><td>After Epoch 2 (final)</td><td>4.198859</td><td>66.61</td></tr>
+    </table>
+    <p><strong>Final config:</strong> AdamW · lr = 0.0001 · batch = 1 (accum 16) · rank-4 LoRA on lm_head · QLoRA NF4 · 2 epochs · context 256.</p>
+    <p class="note">Model is a generative LLM — training accuracy / classification accuracy are not measured. Use validation loss.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q21</span> &nbsp;<span class="qtitle">5.4 Table 5.2 — Accuracy, Precision, Recall, F1, Top-3 Accuracy</span>
+  <div class="ans">
+    <p><span class="na">Not computed.</span> These are classification metrics. The model is a <strong>generative LLM</strong> (next-token prediction), not a multi-class classifier. The actual test-set evaluation produced:</p>
+    <table>
+      <tr><th>Metric</th><th>Value</th></tr>
+      <tr><td>Test cross-entropy loss (adapter)</td><td><strong>3.629028</strong></td></tr>
+      <tr><td>Relative improvement over base</td><td>0.1053% (failed ≥2% gate)</td></tr>
+      <tr><td>Keyword diagnostic pass rate</td><td>10 / 17 categories (58.8%)</td></tr>
+    </table>
+    <p class="note">Table 5.2 must be rewritten to report LLM metrics (loss, perplexity, diagnostic pass rate) instead of classifier metrics.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q22</span> &nbsp;<span class="qtitle">5.4 — Category analysis and confusion matrix</span>
+  <div class="ans">
+    <p><span class="na">No confusion matrix</span> (generative LLM, not classifier). Keyword-diagnostic results from <code>placement-pilot-evaluation.json</code>:</p>
+    <p><strong>Diagnostic PASS (10):</strong> hr, behavioral, coding, sql, aptitude, verbal, logical_reasoning, mcq_ai_ml, technical_cs, communication_hinglish</p>
+    <p><strong>Diagnostic FAIL (7):</strong> system_design, mcq_frontend, mcq_devops, mcq_sap, project_discussion, study_planning, resume_jd</p>
+    <p class="note">⚠ Keyword matches ≠ accuracy. Some passing answers were factually incorrect (SQL NULL explanation, behavioral coaching). These counts must not be reported as accuracy.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <span class="qnum">Q23</span> &nbsp;<span class="qtitle">5.6 Discussion — which hyperparameter mattered most</span>
+  <div class="ans">
+    <p><span class="na">No ablation study was conducted.</span> Only one training configuration was used (hardware constraints: 4 GB VRAM). No comparison of dropout rates, learning rates or epoch counts was performed. Recommended report sentence:</p>
+    <p><em>"Due to hardware constraints (4 GB VRAM), a single optimised configuration was used. A systematic ablation study comparing learning rates, LoRA ranks and epoch counts remains future work."</em></p>
+  </div>
+</div>
+
+<div style="margin-top:12px; border-top:1px solid #ccc; padding-top:6px; font-size:8pt; color:#777; text-align:center;">
+  Generated 30 November 2026 &nbsp;|&nbsp; All values verified from repository source files &nbsp;|&nbsp; Major-1 Project
+</div>
+
+</body>
+</html>

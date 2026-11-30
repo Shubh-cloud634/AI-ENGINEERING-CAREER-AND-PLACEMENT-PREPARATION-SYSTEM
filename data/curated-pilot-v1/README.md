@@ -1,0 +1,11 @@
+# Placement pilot v1
+
+102 explicitly authored, assistant-editorially-reviewed examples, 6 per category across the 17 preparation categories. This is not independent human annotation. The author checked targets individually for relevance, factual consistency and avoidance of fabricated personal claims. Numerical and simple SQL targets have additional executable checks in audit.json. No bulk downloaded row was automatically approved.
+
+Each category has 4 training, 1 validation and 1 test example fixed before training. The lexical overlap audit is not an exhaustive semantic decontamination guarantee. These examples deliberately share task domains and cannot establish broad generalization. They are not sourced from the held-out MBPP or ML systems benchmarks. This small seed is suitable for a bounded pilot, not a complete domain model.
+
+The published 13,600-question packs remain reviewed:false; their MCQ option ordering was subsequently balanced with source mappings preserved. A review sample found a wrong/underspecified triangle formula in coding-0002 and an incomplete Strict Mode caveat in mcq_frontend-0002. Before balancing, four source-derived MCQ packs had extreme A-answer bias: AI/ML 798/800, frontend 798/800, DevOps 800/800, SAP 798/800. Derived options now have balanced shuffled answer positions, but still need content review before SFT.
+
+Review references for technical caveats: https://react.dev/reference/react/useEffect ; https://docs.python.org/3/tutorial/datastructures.html ; https://www.postgresql.org/docs/current/tutorial-agg.html . Other targets are original short coaching guidance and stable elementary definitions. ABAP acronym is limited to its standard expansion; no vendor configuration claims are made.
+
+Pilot evaluation policy fixed before viewing generated outputs: compare unchanged quantized base and adapter using identical deterministic generation, held-out next-token loss and narrow answer checks. A candidate needs at least 2% relative held-out loss improvement, at least 90% diagnostic pass rate, no diagnostic regression and no output truncation before qualitative review. These thresholds are engineering release gates, not statistically validated quality guarantees. Passing does not automatically deploy; failing keeps the baseline. Do not tune repeatedly on this test set.

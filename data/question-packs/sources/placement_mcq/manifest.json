@@ -1,0 +1,16 @@
+{
+  "repo": "haoxianc/rudrakumargupta_prepmaster-placement-and-interview-quiz-questions",
+  "limit": 10000,
+  "split": "train",
+  "domain": "technical/verbal/quantitative MCQ",
+  "purpose": "review-candidate",
+  "file": "Placement_Interview_Quiz_Questions.csv",
+  "revision": "828b8a631bc28acb49ca38a3fa1219d9d52ce590",
+  "card_license": "mit",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 5699,
+  "exact_duplicates_removed": 0,
+  "sha256": "916d493f914220de1eb2e6edc0b374d8e11185376b9b56026846753f891941d6",
+  "bytes": 3467568
+}

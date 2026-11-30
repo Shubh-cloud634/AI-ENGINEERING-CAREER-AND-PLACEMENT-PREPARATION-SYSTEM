@@ -1,0 +1,109 @@
+{
+  "target_per_category": 800,
+  "total": 13600,
+  "reviewed": false,
+  "categories": {
+    "mcq_ai_ml": {
+      "questions": 800,
+      "with_answers": 800,
+      "original": 0,
+      "sha256": "4b7c3df53d01af23bb5c7ec29f04554cfb8701ab994f7e80b445c635532c7290"
+    },
+    "mcq_frontend": {
+      "questions": 800,
+      "with_answers": 800,
+      "original": 0,
+      "sha256": "8a79dfa0640e4b9b2f5d369f5fc3413a7722c4e241622dbaf8f6c5d89127a004"
+    },
+    "mcq_devops": {
+      "questions": 800,
+      "with_answers": 800,
+      "original": 0,
+      "sha256": "ef277e110eccfc05c33e99a612c61a57879e0966108d3aa9949424de0ed62a1e"
+    },
+    "mcq_sap": {
+      "questions": 800,
+      "with_answers": 800,
+      "original": 0,
+      "sha256": "c96ed99ce16be4a98faff7d78e7c24583f7cadba2063d91a2f8b7dcf84dd4d9f"
+    },
+    "coding": {
+      "questions": 800,
+      "with_answers": 800,
+      "original": 0,
+      "sha256": "b1d9a948bf62a307db404111e4721b2b62ff4c2dd012aa2b459d0f62680e61b0"
+    },
+    "sql": {
+      "questions": 800,
+      "with_answers": 800,
+      "original": 0,
+      "sha256": "b2255671a083eeba4dc94c0b93c7b3860d921d83519f623f4faba9f7468c7d33"
+    },
+    "aptitude": {
+      "questions": 800,
+      "with_answers": 800,
+      "original": 0,
+      "sha256": "f1eb5a0107d204c0c08496ed33cc8f57ddd7b1f1dfae624ae90f401f4b0a3150"
+    },
+    "technical_cs": {
+      "questions": 800,
+      "with_answers": 0,
+      "original": 0,
+      "sha256": "a00368abb8eb46cd608154d0843870868a860ec2c0d2f5ad709a413ffae952f2"
+    },
+    "behavioral": {
+      "questions": 800,
+      "with_answers": 0,
+      "original": 650,
+      "sha256": "b8885827a68965ba4f3df4786c736851e4b1c9b16e48b71da8c8e80e07f84a2a"
+    },
+    "system_design": {
+      "questions": 800,
+      "with_answers": 0,
+      "original": 657,
+      "sha256": "ff44726c7ebdf462258ce2f92c42ec83b4259ccf86983228248e018f7ac56771"
+    },
+    "verbal": {
+      "questions": 800,
+      "with_answers": 675,
+      "original": 65,
+      "sha256": "b29c975cd2c252f22f0d9f520fdda4cd503b007c1440047ed35edf4bbb1d878f"
+    },
+    "hr": {
+      "questions": 800,
+      "with_answers": 0,
+      "original": 800,
+      "sha256": "a96489483713468008443047690da997eaad26d11f1e995dd6ba17f13260c6bd"
+    },
+    "project_discussion": {
+      "questions": 800,
+      "with_answers": 0,
+      "original": 800,
+      "sha256": "afa58f0059a02d12070bdd326bf55e89478c770d1643b86cb1c8b0f5acd8c793"
+    },
+    "study_planning": {
+      "questions": 800,
+      "with_answers": 0,
+      "original": 800,
+      "sha256": "ea90484af557ceb110400ecf89e05dbd151813e2d02920dee33e4e4dba572685"
+    },
+    "logical_reasoning": {
+      "questions": 800,
+      "with_answers": 720,
+      "original": 172,
+      "sha256": "fcc1c5646dcc5bfd2f42f12ea7dfcd00be5b6e8ec8dcf8bd164fb5b3a703829a"
+    },
+    "resume_jd": {
+      "questions": 800,
+      "with_answers": 0,
+      "original": 0,
+      "sha256": "e11ee07335e8382cb229792c73e2deb48bef3137b26faf278f7c62842fc82db6"
+    },
+    "communication_hinglish": {
+      "questions": 800,
+      "with_answers": 800,
+      "original": 0,
+      "sha256": "a582bff7fbbeb50dcd4d5af28f716807aa490b379701919afde68c53ee400857"
+    }
+  }
+}

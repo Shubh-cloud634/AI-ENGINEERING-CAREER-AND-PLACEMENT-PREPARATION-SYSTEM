@@ -1,0 +1,35 @@
+# Python virtualenvs
+.venv/
+.mlvenv/
+.gpuvenv/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Database & logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Environment secrets
+.env
+backend/.env
+
+# Private data
+data/private/
+
+# ML model weights & large files (too big for GitHub)
+ml/outputs/
+ml/models/
+ml/wheels/
+
+# Dev state
+.dev-processes.json

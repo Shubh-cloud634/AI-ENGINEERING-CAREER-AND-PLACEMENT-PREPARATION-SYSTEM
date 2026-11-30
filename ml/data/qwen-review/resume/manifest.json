@@ -1,0 +1,11 @@
+{
+  "dataset": "michaelozon/candidate-matching-synthetic",
+  "revision": "178ab864dcad9910c5670d43e4bdbbb901a11f18",
+  "split": "resumes",
+  "config": null,
+  "card_license": "mit",
+  "purpose": "review-candidate",
+  "reviewed": false,
+  "requested_rows": 100,
+  "downloaded_rows": 100
+}

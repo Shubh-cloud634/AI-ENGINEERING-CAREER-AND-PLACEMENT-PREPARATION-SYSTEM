@@ -1,0 +1,162 @@
+1000105989.jpg
+Image
+
+1000105990.jpg
+Image
+
+1000105991.jpg
+Image
+
+1000105992.jpg
+Image
+
+1000105993.jpg
+Image
+
+1000105994.jpg
+Image
+I am gaving the report of our project and make up to 13 weeks and also the initial work done 6  week and make plan for next and also we are using the model or making our DL model for this project
+Bhai, tumhare AI Engineering Career and Placement Preparation System (Project No. PSB4) ke 6 weeks ke progress reports dekhkar maine Week 7 se Week 13 tak ka development plan banaya hai.
+
+Tumhara project Android-based hai, jisme Kotlin, Firebase aur AI/ML features use ho rahe hain. Ab hum isme custom Deep Learning model development, training, evaluation aur Android integration bhi include karenge.
+
+Project Progress: Week 1–13
+Week
+
+Work / Development
+
+1
+
+Requirement analysis, literature survey, problem statement and technology stack selection
+
+2
+
+Functional/non-functional requirements, system architecture and database planning
+
+3
+
+Database schema, Kotlin Android UI, registration and dashboard design, ML/NLP research
+
+4
+
+Firebase connectivity, authentication modules, skill assessment planning and dataset preprocessing
+
+5
+
+Student profile module and Firebase data storage integration
+
+6
+
+Dashboard interface for placement preparation features
+
+7
+
+Dataset collection and preprocessing for AI-based skill assessment and career recommendations
+
+8
+
+Design and development of custom Deep Learning model architecture
+
+9
+
+Training and optimization of DL model using student skills, academic profiles and career-related datasets
+
+10
+
+Model evaluation, hyperparameter tuning and performance improvement
+
+11
+
+Integration of trained DL model with backend APIs and Android application
+
+12
+
+Implementation of personalized career recommendations, skill gap analysis and placement preparation suggestions
+
+13
+
+Complete system testing, bug fixing, performance optimization and documentation
+
+Weekly Progress Reports (Week 7–13)
+These are proposed entries, not claims that the work has already been completed. You can use the wording in your weekly report after completing the corresponding tasks.
+
+Week 7 — Dataset Preparation
+
+07–12 Sep 2026
+
+Progress made in Previous Week
+
+Collected relevant datasets for skill assessment and career recommendation. Performed data cleaning, preprocessing and feature selection. Identified important parameters such as technical skills, academic performance and career interests for training the Deep Learning model.
+
+Week 8 — DL Model Architecture
+
+14–19 Sep 2026
+
+Progress made in Previous Week
+
+Designed the initial architecture of the custom Deep Learning model for career prediction and skill analysis. Selected suitable neural network layers, activation functions and optimization techniques. Prepared the training and testing pipeline.
+
+Week 9 — Model Training
+
+21–26 Sep 2026
+
+Progress made in Previous Week
+
+Started training the developed Deep Learning model using the prepared dataset. Implemented forward propagation, backpropagation and loss optimization. Monitored training and validation performance to identify model improvements.
+
+Week 10 — Model Optimization
+
+28 Sep–03 Oct 2026
+
+Progress made in Previous Week
+
+Evaluated the Deep Learning model using appropriate performance metrics. Performed hyperparameter tuning and applied regularization techniques to reduce overfitting. Improved model performance for skill-based career recommendations.
+
+Week 11 — Backend Integration
+
+05–10 Oct 2026
+
+Progress made in Previous Week
+
+Planned and developed backend API endpoints for integrating the trained Deep Learning model with the Android application. Implemented the data exchange mechanism between Firebase, backend services and the model prediction system.
+
+Week 12 — Recommendation Module
+
+12–17 Oct 2026
+
+Progress made in Previous Week
+
+Integrated AI-based career recommendations and skill gap analysis into the student dashboard. Developed personalized learning suggestions and placement preparation guidance based on student profiles and model predictions.
+
+Week 13 — Testing and Documentation
+
+19–24 Oct 2026
+
+Progress made in Previous Week
+
+Conducted functional testing of the Android application and AI recommendation modules. Identified and resolved integration issues, optimized overall system performance and prepared technical documentation for project evaluation.
+
+Suggested Deep Learning Architecture
+For your project, I recommend starting with a custom feed-forward neural network for structured student-profile and skill data.
+
+Student Input Features
+
+Skills, CGPA, interests, assessment scores
+Custom Deep Learning Model
+
+Dense Layers → ReLU → Dropout → Output Layer
+Career Prediction
+
+Suitable job roles
+Skill Gap Analysis
+
+Missing skills
+Android Application (Kotlin + Firebase)
+
+Personalized career and placement dashboard
+For training, you can use Python with TensorFlow/Keras or PyTorch, and serve predictions through FastAPI. If you also want resume analysis, you can add a separate NLP model later.
+
+One important question, bhai: Tum log apna Deep Learning model scratch se build aur train kar rahe ho, ya pretrained model (BERT, Sentence Transformers, etc.) ko fine-tune kar rahe ho?
+
+Iske according main Week 7–13 ki entries aur technical implementation ko tumhare actual project ke bilkul aligned bana dunga.
+

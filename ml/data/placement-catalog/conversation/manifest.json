@@ -1,0 +1,12 @@
+{
+  "repo": "OpenAssistant/oasst1",
+  "limit": 5000,
+  "split": "train",
+  "domain": "communication/dialogue",
+  "purpose": "review-candidate",
+  "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+  "card_license": "apache-2.0",
+  "reviewed": false,
+  "status": "incomplete",
+  "reason": "Repeated remote timeouts; cancelled. Previous 100-row sample retained under ml/data/qwen-review."
+}

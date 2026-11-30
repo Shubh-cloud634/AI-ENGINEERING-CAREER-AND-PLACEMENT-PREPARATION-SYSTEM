@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-25",
+  "questions": 322,
+  "parameterized_families": 32,
+  "variants_per_family": 10,
+  "foundational_questions": 2,
+  "topics": {
+    "Hashing": 31,
+    "Stacks": 11,
+    "Arrays": 70,
+    "Sliding window": 40,
+    "Sorting and search": 40,
+    "Strings": 40,
+    "Math": 30,
+    "Dynamic programming": 20,
+    "Matrices": 20,
+    "Graphs": 10,
+    "Prefix sums": 10
+  },
+  "hidden_test_cases": 2389,
+  "questions_sha256": "93440f7ec6b7dc27bd80886ea7dff319762999b97a0cf856497acc7cf98c0241",
+  "source": "Original project-authored algorithm practice variants; not imported from unreviewed fine-tuning packs",
+  "review_scope": "Executable reference examples and edge regression checks; not independent expert review",
+  "training_approved": false
+}

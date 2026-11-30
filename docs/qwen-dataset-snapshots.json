@@ -1,0 +1,46 @@
+[
+  {
+    "dataset": "michaelozon/candidate-matching-synthetic",
+    "revision": "178ab864dcad9910c5670d43e4bdbbb901a11f18",
+    "split": "resumes",
+    "config": null,
+    "card_license": "mit",
+    "purpose": "review-candidate",
+    "reviewed": false,
+    "requested_rows": 100,
+    "downloaded_rows": 100
+  },
+  {
+    "dataset": "nvidia/OpenCodeInstruct",
+    "revision": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d",
+    "split": "train",
+    "config": null,
+    "card_license": "cc-by-4.0",
+    "purpose": "review-candidate",
+    "reviewed": false,
+    "requested_rows": 100,
+    "downloaded_rows": 100
+  },
+  {
+    "dataset": "OpenAssistant/oasst1",
+    "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+    "split": "train",
+    "config": null,
+    "card_license": "apache-2.0",
+    "purpose": "review-candidate",
+    "reviewed": false,
+    "requested_rows": 100,
+    "downloaded_rows": 100
+  },
+  {
+    "dataset": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "split": "test",
+    "config": "sanitized",
+    "card_license": "cc-by-4.0",
+    "purpose": "evaluation-only",
+    "reviewed": false,
+    "requested_rows": 100,
+    "downloaded_rows": 100
+  }
+]

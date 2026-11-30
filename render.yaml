@@ -1,0 +1,62 @@
+# Render.com deployment configuration
+# Docs: https://render.com/docs/yaml-spec
+
+services:
+  # ─────────────────────────────────────────────────────────────
+  # Backend – FastAPI / SQLite (Render Web Service)
+  # ─────────────────────────────────────────────────────────────
+  - type: web
+    name: placementstudio-api
+    runtime: python
+    region: singapore          # closest to India
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend
+    disk:
+      name: db-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////data/placement.db
+      - key: GROQ_API_KEY
+        sync: false          # set this manually in Render dashboard
+      - key: GROQ_MODEL
+        value: llama-3.1-8b-instant
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ALLOWED_ORIGIN
+        value: https://placementstudio.onrender.com   # update after frontend deploy
+      # Ollama disabled in cloud (no local instance)
+      - key: OLLAMA_URL
+        value: http://disabled.local:11434
+      - key: OLLAMA_MODEL
+        value: qwen2.5:1.5b
+
+  # ─────────────────────────────────────────────────────────────
+  # Frontend – React/Vite static site (Render Static Site)
+  # ─────────────────────────────────────────────────────────────
+  - type: web
+    name: placementstudio
+    runtime: static
+    region: singapore
+    plan: free
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE
+        value: https://placementstudio-api.onrender.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,0 +1,49 @@
+{
+  "config": {
+    "mode": "head-lora",
+    "rank": 4,
+    "max_train_examples": 0,
+    "max_valid_examples": 0,
+    "device": "cuda",
+    "model": "ml/models/qwen-1.5b",
+    "revision": "main",
+    "data": "data/curated-pilot-v1",
+    "out": "ml/outputs/placement-pilot-v1",
+    "epochs": 2,
+    "batch": 1,
+    "context": 256,
+    "lr": 0.0001,
+    "seed": 42,
+    "qlora": true,
+    "gradient_checkpointing": false,
+    "accumulation": 16
+  },
+  "device": "cuda",
+  "peak_gpu_allocated_mib": 1991.92822265625,
+  "peak_gpu_reserved_mib": 2058.0,
+  "train_examples": 68,
+  "validation_examples": 17,
+  "parameters": {
+    "trainable_names": [
+      "base_model.model.lm_head.lora_A.default.weight",
+      "base_model.model.lm_head.lora_B.default.weight"
+    ],
+    "trainable_parameters": 613888,
+    "total_parameters": 889230336
+  },
+  "checkpoint_type": "peft-adapter",
+  "base_validation_loss": 4.202123894452345,
+  "epochs": [
+    {
+      "epoch": 1,
+      "validation_loss": 4.200808793745913,
+      "perplexity": 66.74028834563288
+    },
+    {
+      "epoch": 2,
+      "validation_loss": 4.198859169771538,
+      "perplexity": 66.61029663806754
+    }
+  ],
+  "note": "Loss is not a substitute for held-out human rubric review."
+}

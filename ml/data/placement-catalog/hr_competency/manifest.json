@@ -1,0 +1,16 @@
+{
+  "repo": "Jainamshahhh/hr-ops-tools",
+  "limit": 20000,
+  "split": "train",
+  "domain": "HR interview generation/resume/job descriptions",
+  "purpose": "review-candidate",
+  "file": "hr_ops_train.jsonl",
+  "revision": "70520233d51fe54801f0d6057e930d98014d72ea",
+  "card_license": "cc-by-4.0",
+  "reviewed": false,
+  "status": "downloaded",
+  "rows": 8621,
+  "exact_duplicates_removed": 0,
+  "sha256": "5b790720403000e76a2667b527129bf2cc0ca51ec10f16f9761f343001597f5e",
+  "bytes": 22650149
+}

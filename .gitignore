@@ -33,3 +33,6 @@ ml/wheels/
 
 # Dev state
 .dev-processes.json
+
+# Separate Android Kotlin git repository
+android-app/

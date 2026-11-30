@@ -81,11 +81,12 @@ async def _generate_groq(messages: list, schema=None) -> str:
         response_format = None
 
     headers = {
-        'Authorization': f'Bearer {settings.groq_api_key}',
+        'Authorization': f'Bearer {settings.groq_api_key.strip()}',
         'Content-Type': 'application/json',
+        'User-Agent': 'PlacementStudio/1.0',
     }
     payload: dict = {
-        'model': settings.groq_model,
+        'model': settings.groq_model.strip(),
         'messages': messages,
         'temperature': 0.3,
         'max_tokens': settings.ollama_predict,
@@ -100,7 +101,11 @@ async def _generate_groq(messages: list, schema=None) -> str:
                 headers=headers,
                 json=payload,
             )
-        response.raise_for_status()
+        if response.status_code >= 400:
+            raise HTTPException(
+                503,
+                f'Groq API error ({response.status_code}): {response.text[:300]}',
+            )
         text = response.json()['choices'][0]['message']['content'].strip()
         if not text:
             raise ValueError('Empty response')
@@ -110,14 +115,17 @@ async def _generate_groq(messages: list, schema=None) -> str:
 async def generate(messages: list, schema=None) -> str:
     """Generate a response from whichever provider is configured."""
     try:
-        if settings.groq_api_key:
+        if settings.groq_api_key.strip():
             return await _generate_groq(messages, schema)
         return await _generate_ollama(messages, schema)
-    except (httpx.HTTPError, KeyError, ValueError):
+    except HTTPException:
+        raise
+    except (httpx.HTTPError, KeyError, ValueError) as exc:
         raise HTTPException(
             503,
             'AI could not answer. '
-            + ('Check your GROQ_API_KEY and model quota.' if settings.groq_api_key
+            + (f'Check your GROQ_API_KEY and model quota ({type(exc).__name__}).'
+               if settings.groq_api_key.strip()
                else 'Check that Ollama is running and the configured model is installed.')
             + ' Your last saved answer is unchanged.',
         )

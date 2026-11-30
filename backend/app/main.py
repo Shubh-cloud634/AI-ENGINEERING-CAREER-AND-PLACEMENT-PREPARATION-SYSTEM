@@ -10,12 +10,12 @@ async def lifespan(app):
     Base.metadata.create_all(engine)
     yield
 app=FastAPI(title='Placement Studio API',version='1.0.0',lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=[settings.allowed_origin],allow_credentials=True,allow_methods=['GET','POST','PUT','DELETE'],allow_headers=['Content-Type','X-CSRF-Token'])
+app.add_middleware(CORSMiddleware,allow_origins=settings.cors_origins,allow_credentials=True,allow_methods=['GET','POST','PUT','DELETE'],allow_headers=['Content-Type','X-CSRF-Token'])
 @app.middleware('http')
 async def security_headers(request:Request,call_next):
     origin=request.headers.get('origin')
     if request.method not in ('GET','HEAD','OPTIONS'):
-        if origin and origin!=settings.allowed_origin: return JSONResponse({'detail':'Origin not allowed.'},status_code=403)
+        if origin and origin not in settings.cors_origins: return JSONResponse({'detail':'Origin not allowed.'},status_code=403)
         try:
             if int(request.headers.get('content-length','0'))>3*1024*1024: return JSONResponse({'detail':'Request too large.'},status_code=413)
         except ValueError: return JSONResponse({'detail':'Invalid content length.'},status_code=400)

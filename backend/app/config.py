@@ -18,8 +18,18 @@ class Settings(BaseSettings):
 
     # --- Server ---
     allowed_origin: str = 'http://127.0.0.1:5173'
+    extra_origins: str = 'https://localhost,capacitor://localhost,http://localhost'
     cookie_secure: bool = False
     cookie_samesite: str = 'strict'
+
+    @property
+    def cors_origins(self) -> list[str]:
+        items = [self.allowed_origin.strip()]
+        for origin in self.extra_origins.split(','):
+            origin = origin.strip()
+            if origin and origin not in items:
+                items.append(origin)
+        return items
 
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[1] / '.env',

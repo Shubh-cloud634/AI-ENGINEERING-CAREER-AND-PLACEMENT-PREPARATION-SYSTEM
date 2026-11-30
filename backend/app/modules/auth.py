@@ -33,7 +33,7 @@ def establish(user, response, request, db):
     token, csrf = secrets.token_urlsafe(48), secrets.token_urlsafe(32)
     db.add(Session(token_hash=digest(token), user_id=user.id, csrf=csrf, expires=int(time.time())+86400))
     db.commit()
-    response.set_cookie('placement_session',token,httponly=True,secure=settings.cookie_secure,samesite='strict',max_age=86400,path='/')
+    response.set_cookie('placement_session',token,httponly=True,secure=settings.cookie_secure,samesite=settings.cookie_samesite,max_age=86400,path='/')
     return {'user':public(user),'csrf':csrf}
 @router.post('/register', status_code=201)
 def register(body: Registration, response: Response, request: Request, db: DB=Depends(get_db)):
@@ -61,7 +61,7 @@ def me(request:Request,user:User=Depends(identity),db:DB=Depends(get_db)):
 def logout(request:Request,response:Response,user:User=Depends(identity),db:DB=Depends(get_db)):
     db.execute(delete(Session).where(Session.token_hash==digest(request.cookies['placement_session'])))
     db.commit()
-    response.delete_cookie('placement_session',path='/')
+    response.delete_cookie('placement_session',path='/',secure=settings.cookie_secure,samesite=settings.cookie_samesite)
     return {'ok':True}
 class ChangePassword(BaseModel):
     current: str = Field(max_length=128)
@@ -72,5 +72,5 @@ def change_password(body:ChangePassword,response:Response,user:User=Depends(iden
     user.password_hash=hasher.hash(body.new)
     db.execute(delete(Session).where(Session.user_id==user.id))
     db.commit()
-    response.delete_cookie('placement_session',path='/')
+    response.delete_cookie('placement_session',path='/',secure=settings.cookie_secure,samesite=settings.cookie_samesite)
     return {'ok':True}

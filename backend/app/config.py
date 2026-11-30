@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     # --- Server ---
     allowed_origin: str = 'http://127.0.0.1:5173'
     cookie_secure: bool = False
+    cookie_samesite: str = 'strict'
 
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[1] / '.env',

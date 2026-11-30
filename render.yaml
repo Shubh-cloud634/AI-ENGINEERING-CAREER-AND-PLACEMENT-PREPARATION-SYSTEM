@@ -12,21 +12,19 @@ services:
     plan: free
     buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend
-    disk:
-      name: db-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: DATABASE_URL
-        value: sqlite:////data/placement.db
+        value: sqlite:///./placement.db
       - key: GROQ_API_KEY
         sync: false          # set this manually in Render dashboard
       - key: GROQ_MODEL
         value: llama-3.1-8b-instant
       - key: COOKIE_SECURE
         value: "true"
+      - key: COOKIE_SAMESITE
+        value: none          # required for cross-site cookie between .onrender.com subdomains
       - key: ALLOWED_ORIGIN
-        value: https://placementstudio.onrender.com   # update after frontend deploy
+        value: https://placementstudio.onrender.com   # update if your frontend URL differs
       # Ollama disabled in cloud (no local instance)
       - key: OLLAMA_URL
         value: http://disabled.local:11434

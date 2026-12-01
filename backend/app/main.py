@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from .db import Base, engine
 from .config import settings
-from .modules import auth, profile, resumes, quizzes, interviews, knowledge, coding, coach
+from .modules import auth, profile, resumes, quizzes, interviews, knowledge, coding, coach, models
 @asynccontextmanager
 async def lifespan(app):
     Base.metadata.create_all(engine)
@@ -25,6 +25,6 @@ async def security_headers(request:Request,call_next):
     response.headers['Referrer-Policy']='no-referrer'
     response.headers['Cache-Control']='no-store'
     return response
-for router in (auth.router,profile.router,resumes.router,quizzes.router,interviews.router,knowledge.router,coding.router,coach.router): app.include_router(router,prefix='/api')
+for router in (auth.router,profile.router,resumes.router,quizzes.router,interviews.router,knowledge.router,coding.router,coach.router,models.router): app.include_router(router,prefix='/api')
 @app.get('/api/health')
 def health(): return {'status':'ok','version':'1.0.0'}

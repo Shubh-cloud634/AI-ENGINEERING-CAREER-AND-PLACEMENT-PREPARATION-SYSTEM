@@ -36,11 +36,27 @@ async def parse(file:UploadFile=File(...),user:User=Depends(identity)):
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 if sum(i.file_size for i in z.infolist())>10*1024*1024: raise ValueError('Expanded document too large')
             doc=Document(io.BytesIO(raw))
-            text='\n'.join([p.text for p in doc.paragraphs]+[c.text for t in doc.tables for r in t.rows for c in r.cells])
+            seen_cells=set(); cell_texts=[]
+            for t in doc.tables:
+                for r in t.rows:
+                    for c in r.cells:
+                        cid=id(c._tc)
+                        if cid not in seen_cells:
+                            seen_cells.add(cid)
+                            if c.text.strip(): cell_texts.append(c.text.strip())
+            text='\n'.join([p.text.strip() for p in doc.paragraphs if p.text.strip()]+cell_texts)
         elif name.endswith('.txt'): text=raw.decode('utf-8')
         else: raise HTTPException(415,'Use PDF, DOCX, or UTF-8 TXT.')
     except HTTPException: raise
     except Exception: raise HTTPException(422,'Could not read this document. Try pasting the resume text.')
+    # Clean duplicate consecutive lines & extra whitespace from PDF/DOCX extraction
+    cleaned=[]; prev=None
+    for line in text.splitlines():
+        s=re.sub(r'[ \t]+',' ',line).strip()
+        if not s: continue
+        if s!=prev: cleaned.append(s)
+        prev=s
+    text='\n'.join(cleaned)
     if len(text.strip())<40: raise HTTPException(422,'No readable text. Scanned PDFs need OCR; paste the text instead.')
     if len(text)>30000: raise HTTPException(422,'Document text exceeds 30,000 characters.')
     return {'text':text}
